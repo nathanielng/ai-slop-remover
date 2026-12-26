@@ -78,7 +78,7 @@ A rewrite is light unless you ask for more. Add "medium" or "heavy" to your requ
 | Strength | What changes |
 | --- | --- |
 | Light (default) | Empty sentences, claims credited to nobody, flattery, chat leftovers and repetition go. The other sentences and the layout stay. |
-| Medium | Sentences are also reworked where weak signs gather, along with uneven rhythm, repeated openings and chopped-up bullets. |
+| Medium | Sentences are also reworked where weak signs gather, along with uneven rhythm, repeated openings, runs of paragraphs built on the same three beats, and chopped-up bullets. |
 | Heavy | Paragraphs and sections can also be merged, split and reordered. |
 
 The facts stay the same at every strength, and nothing is invented. Em dashes stay too, and a check or an audit never counts them as a problem. Regional English is also kept, so "can or not?" and "kindly revert by Friday" are left as the author wrote them.
@@ -124,6 +124,8 @@ Before it edits a project file, it searches the project for links to the file's 
 
 Every check and rewrite ends with a look for unclear sentences: who has to act, what a number measures, what "it" refers to, and whether one thing really caused another. It also looks for claims that go too far: "every" where the text shows an exception, a likely result stated as certain, and figures that disagree. For a long document that must stand alone, such as a README or a report, it also reads as someone who has only that document, and flags terms and steps that it never explains.
 
+After it edits a file, it runs a small script that compares the two versions and lists any number, link, quotation, code or em dash that was lost or added. The script needs Python 3.13 or later and nothing else. Without it, the agent checks by eye.
+
 For something you are reading, paste the text or give a link and ask "is this worth reading?" The answer starts with read, skim or skip, then gives the useful points and what gets in their way. A link works only if your agent can open the page, and many social sites need a sign-in, so pasting is safer.
 
 ## What it will not do
@@ -142,6 +144,31 @@ An agent follows these rules by judgement, so read the result before you publish
 - [`references/audit.md`](skills/ai-slop-remover/references/audit.md) covers posts and articles: how to choose the verdict, the signals, and when a hook or a question is fine.
 - [`references/code-comments.md`](skills/ai-slop-remover/references/code-comments.md) covers comments, docstrings and commit messages: what to protect and how to check that the code did not change.
 - [`references/patterns.md`](skills/ai-slop-remover/references/patterns.md) lists the patterns, each with an example, a fix and when to leave it alone. It also lists the claims to question.
+
+- [`scripts/slopcheck.py`](skills/ai-slop-remover/scripts/slopcheck.py) is the script that the skill runs. You can also run it yourself.
+
+## Run the script yourself
+
+```bash
+python3 skills/ai-slop-remover/scripts/slopcheck.py compare before.md after.md
+python3 skills/ai-slop-remover/scripts/slopcheck.py list draft.md
+```
+
+`compare` separates what needs a look from losses that the skill allows, such as a dash that went with the words around it. It exits with 1 if anything needs a look. When a number went on purpose, repeat the command with `--allow 2024`. For Python files, it also checks that the code is the same. For other languages it goes by comment markers, so read the diff too. It cannot see a changed unit, name or meaning.
+
+`list` names lines that may match a pattern, with line numbers. It gives no score. Each line is a candidate to judge, and it knows only a few stock phrases: it found nothing in four drafts that a model wrote for the evals.
+
+## Evals
+
+[`evals/`](evals/README.md) holds 25 sloppy, clean and mixed samples, with what should change, what must stay and why. Use it to see whether a change makes the skill better or worse. You run it by hand and can run a few cases at a time, because a full run uses a lot of tokens.
+
+In the [first run](evals/results/2026-12-26/README.md), 22 cases passed with the skill and 12 without it. Most samples were written by the same session that worked on the skill, so read that as a starting point and not as proof.
+
+The tests for the script and the cases use no model:
+
+```bash
+python3 -m unittest discover tests
+```
 
 ## Sources
 

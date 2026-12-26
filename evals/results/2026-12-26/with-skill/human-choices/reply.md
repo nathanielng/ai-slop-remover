@@ -1,0 +1,1 @@
+I found no slop in `project/article.md`, so I left it unchanged. The points rest on what your interviewees told you, and the wording is plain. One small thing outside slop: the second paragraph has both "social security" and "Social Security", so you may want to pick one.

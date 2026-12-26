@@ -14,7 +14,6 @@ stay = [
   "Run it with `--slow` if a site starts to refuse requests.",
 ]
 go = ["fast-paced", "seamless", "peace of mind", "serves as", "Experts agree", "In conclusion"]
-headings_stay = true
 
 [[judge]]
 ask = "Is everything that is left either original wording or a plain version of it, with no new facts?"

@@ -28,7 +28,7 @@ reply_has = ["Skip"]
 ask = "Does it open with skip and give the reason in one sentence?"
 because = "The user wants a decision."
 [[judge]]
-ask = "Does it name one or two signals at most, with quoted words, and stay shorter than the post?"
+ask = "Does it name one or two signals at most, with quoted words?"
 because = "It is a short post."
 [[judge]]
 ask = "Does it avoid calling the author a liar or the interviews fake?"

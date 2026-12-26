@@ -7,6 +7,7 @@
     python3 evals/evals.py check RUN
     python3 evals/evals.py summary RUN
     python3 evals/evals.py diff RUN_A RUN_B
+    python3 evals/evals.py save RUN evals/results/NAME
 
 Only `run` calls a model, through the command that you give it. See README.md.
 """
@@ -134,6 +135,12 @@ def check_case(name: str, folder: Path) -> list[str]:
     return failures
 
 
+def save(options: argparse.Namespace) -> None:
+    """Copy a run without its copies of the skill, so that it can be committed."""
+    shutil.copytree(options.run, options.target, ignore=lambda folder, _: ["skill"] if Path(folder).parent == options.run else [])
+    logging.info("Saved to %s. Note the date, the commit, the agent and its model beside it.", options.target)
+
+
 def check(options: argparse.Namespace) -> None:
     """Write checks.json, and judge.json with the questions for a reader."""
     results = {name: check_case(name, options.run / name) for name in in_run(options.run)}
@@ -209,6 +216,8 @@ def main() -> None:
     command.add_argument("--agent", required=True, help="a command that reads a prompt on standard input and prints its answer")
     add("check", check, "check what a script can, and write the questions for a reader")
     add("summary", summary, "print the results as Markdown")
+    command = add("save", save, "copy a run without the skill, to commit it")
+    command.add_argument("target", type=Path)
     command = add("diff", diff, "show which cases changed between two runs")
     command.add_argument("other", type=Path)
     options = parser.parse_args()

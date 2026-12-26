@@ -70,6 +70,9 @@ class Compare(unittest.TestCase):
         self.assertEqual(look("> Rest is\n> training.\n\nYes.", "> Rest is training.\n\nYes."), [])
         self.assertTrue(look("> Rest is training.", "> Rest matters."))
 
+    def test_html_attributes_are_not_quotations(self):
+        self.assertEqual(look("Hi.", '<a id="easy-setup"></a>\n\nHi.'), [])
+
     def test_code(self):
         old = "Run `make all`:\n\n```sh\nmake  all\n```\n"
         self.assertEqual(look(old, "To build, run `make all`:\n\n```sh\nmake  all\n```\n"), [])

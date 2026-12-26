@@ -280,7 +280,7 @@ class Document:
     def quotations(self) -> list[Item]:
         found = [self.item(m.start(1), m.end(1)) for m in re.finditer(r"“([^”]+)”", self.plain)]
         for paragraph in re.finditer(r"(?:[^\n]*\S[^\n]*(?:\n|$))+", self.plain):
-            for match in re.finditer(r'(?<!\w)"(?!"")([^"]*\w[^"]*)"(?!")', paragraph.group()):
+            for match in re.finditer(r'(?<![\w=])"(?!"")([^"]*\w[^"]*)"(?!")', paragraph.group()):
                 offset = paragraph.start()
                 found.append(self.item(offset + match.start(1), offset + match.end(1)))
         if not self.is_code:
