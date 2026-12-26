@@ -21,6 +21,11 @@ These do the most harm to the reader, so look for them first.
 - "Communication is a vital part of any team. When it comes to standups, timing matters." → Start at the first sentence about this team's standups.
 - Leave it when the background is news to the reader.
 
+**Stock email opener.** The first line of a message could go to anyone: "I hope this email finds you well", "I wanted to reach out to touch base".
+- "Hi Dev, I hope this message finds you well. I wanted to reach out to ask about the May invoice." → "Hi Dev, I'm writing to ask about the May invoice."
+- Leave the greeting itself, thanks, and a wish about something in this reader's life: "I hope your knee is healing."
+- Leave regional and second-language courtesies, such as "Respected Madam", "kindly" or "do the needful", because they are manners in that English.
+
 **Restated ending.** A closing paragraph repeats the body or adds a hopeful line about the future.
 - "In conclusion, by following these steps you can look forward to a smoother release." → Delete.
 - Leave a summary that a long document's reader will use on its own.

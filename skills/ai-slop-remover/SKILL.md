@@ -72,8 +72,6 @@ Then weigh the evidence:
 
 Formal, simple or repetitive English is not slop. Many people write that way in a second language, and technical and legal writing repeats terms on purpose.
 
-For a long file, `scripts/slopcheck.py list FILE` in this skill's folder lists lines to look at. They are candidates only, and it misses most slop.
-
 ### 3. Rewrite
 
 Points 1 to 4 apply at light, within the sentences you are already changing. Point 5 starts at medium. Work on the paragraph before the words, since swapping synonyms leaves the padding in place.
@@ -150,7 +148,7 @@ If the user wants to get past an AI detector, say that this skill improves writi
 ## Kinds of text
 
 - **Technical docs and READMEs:** plain and neutral. Keep repeated terms, exact conditions and warnings. Cut sales language.
-- **Email and chat:** keep greetings, thanks and courtesies. Cut throat-clearing and flattery.
+- **Email and chat:** keep greetings, thanks and wishes that fit this reader ("I hope the move went well"), and regional courtesies. Cut flattery and [stock openers](references/patterns.md#1-empty-content).
 - **Social posts the user is writing:** a hook is fine if the post delivers on it. [references/audit.md](references/audit.md) lists what readers take as bait.
 - **Essays, blogs and personal writing:** opinions, asides and rhythm belong to the author. Cut only the empty passages.
 - **Marketing:** persuasion is the job, so keep the pitch and cut claims that any competitor could make.

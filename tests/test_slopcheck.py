@@ -3,7 +3,6 @@
 import contextlib
 import importlib.util
 import io
-import re
 import sys
 import tempfile
 import unittest
@@ -150,32 +149,6 @@ class Code(unittest.TestCase):
         self.assertEqual([k for k, _ in look(old, old.replace("x.org", "y.org"), ".js")], ["Code", "Code"])
 
 
-class List(unittest.TestCase):
-    def names(self, text, suffix=".md"):
-        return [name for _, name, _ in slopcheck.candidates(slopcheck.Document(text, suffix))]
-
-    def test_names_are_the_ones_in_the_guide(self):
-        guide = (SKILL / "references" / "patterns.md").read_text(encoding="utf-8")
-        headings = set(re.findall(r"^\*\*(.+?)\.\*\*", guide, re.M)) | set(re.findall(r"^## \d+\. (.+)", guide, re.M))
-        for name, _ in slopcheck.PATTERNS + slopcheck.CLUSTERS:
-            self.assertIn(name, headings)
-
-    def test_finds_candidates_with_line_numbers(self):
-        found = slopcheck.candidates(slopcheck.Document("The cap is 5.\n\nIn today's fast-paced world, caps matter.\n"))
-        self.assertEqual([(line, name) for line, name, _ in found], [(3, "Warm-up opening")])
-
-    def test_one_fashionable_word_is_not_listed(self):
-        self.assertEqual(self.names("We used a robust estimator."), [])
-        self.assertEqual(self.names("A robust, seamless tool."), ["Fashionable filler"])
-
-    def test_dashes_and_regional_english_are_not_listed(self):
-        self.assertEqual(self.names("The pump — old as it was — ran — just.\nKindly revert by Friday, can or not? Cannot lah."), [])
-
-    def test_code_and_quotations_are_skipped(self):
-        self.assertEqual(self.names("```\nserves as a\n```\n> It serves as a hub.\n\n`serves as a`"), [])
-        self.assertEqual(self.names('x = "serves as a hub"  # serves as a hub\n', ".py"), ["Dressed-up verbs"])
-
-
 class Command(unittest.TestCase):
     def run_it(self, *args):
         with contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(io.StringIO()):
@@ -189,9 +162,6 @@ class Command(unittest.TestCase):
             self.assertEqual(self.run_it("compare", str(old), str(old))[0], 0)
             self.assertEqual(self.run_it("compare", str(old), str(new))[0], 1)
             self.assertEqual(self.run_it("compare", str(old), "missing.md")[0], 2)
-            code, out = self.run_it("list", str(old))
-            self.assertEqual(code, 0)
-            self.assertIn("candidate", out)
 
 
 if __name__ == "__main__":

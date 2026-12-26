@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
-"""List lines worth a look before an edit, and check what an edit lost.
+"""Check what an edit lost: numbers, links, quotations, code and em dashes.
 
-    python3 slopcheck.py list draft.md
     python3 slopcheck.py compare before.md after.md
 
-`list` prints candidates to judge. It gives no score and always exits with 0.
-`compare` exits with 1 if something needs a look, 0 if nothing does, and 2 if
+It exits with 1 if something needs a look, 0 if nothing does, and 2 if
 a file cannot be read. It uses only the standard library and changes no file.
 """
 
@@ -23,54 +21,6 @@ from dataclasses import dataclass
 from pathlib import Path
 
 EM_DASH = "\u2014"
-
-# ---------------------------------------------------------------- patterns
-
-# The names match headings in references/patterns.md, and a test checks that.
-# Each entry is a sample of a habit, so most slop will match none of them.
-PATTERNS: list[tuple[str, str]] = [
-    ("Warm-up opening", r"\bin today['’]s [\w\s-]{0,30}?(?:world|landscape|age|era|environment|market)\b"
-                        r"|\bin (?:an|the) (?:ever-\w+|age|era) (?:of|world|landscape)\b"
-                        r"|\bmore (?:important|relevant) than ever\b|\bwhen it comes to\b"
-                        r"|\b(?:is|are|plays?) an? (?:vital|crucial|essential|key|pivotal) (?:part|role|component)\b"),
-    ("Restated ending", r"\bin (?:conclusion|summary)\b|\bto sum up\b|\bat the end of the day\b"
-                        r"|\bthe future (?:of [\w\s]{1,25} )?(?:is|looks) bright\b|\bby following these\b"),
-    ("Saying it twice", r"\bin other words\b|\bthis means that\b|\bthat is to say\b"),
-    ("Vague benefit", r"\bpeace of mind\b|\b(?:unlock|unleash|elevate|supercharge|streamline)(?:s|ing)?\b"
-                      r"|\b(?:improv|enhanc|boost|driv)(?:es?|ing) (?:\w+ )?(?:efficiency|productivity|value|outcomes|engagement)\b"),
-    ("Commentary tail", r",\s+(?:thereby |thus )?(?:highlight|underscor|emphasi[sz]|ensur|reflect|demonstrat|showcas|foster|reinforc|cement|solidify)ing\b"
-                        r"|\bthat is (?:the whole|what makes|exactly)\b"),
-    ("Even-handed fog", r"\bpros and cons\b|\bdepends on your (?:\w+ )?needs\b|\bthere is no one-size-fits-all\b"),
-    ("Inflated importance", r"\b(?:pivotal|watershed|defining) (?:moment|milestone|step)\b|\bgame[- ]chang\w+"
-                            r"|\bmarks? a (?:new|significant|major)\b|\ba testament to\b|\bparadigm shift\b"),
-    ("Unnamed authority", r"\b(?:experts|studies|research|analysts|critics|observers) (?:agree|say|show|shows|suggest|suggests|believe|have shown)\b"
-                          r"|\bit is (?:widely|generally|well) (?:regarded|known|accepted|believed)\b"),
-    ("Sales gloss", r"\bnestled\b|\bbreathtaking\b|\bcutting[- ]edge\b|\bworld[- ]class\b|\bbest[- ]in[- ]class\b|\bstate[- ]of[- ]the[- ]art\b"),
-    ("Hollow superlative", r"\bthe (?:worst|biggest|greatest|most (?:dangerous|important|powerful|overlooked)) (?:\w+ ){1,3}of all\b"),
-    ("Stacked hedges", r"\b(?:could|may|might) (?:potentially|possibly|perhaps)\b|\bit could be argued\b"),
-    ("Flattery", r"\b(?:great|excellent|fantastic|wonderful) question\b|\byou['’]re absolutely right\b"),
-    ("False candour", r"\bhere['’]s the thing\b|\blet['’]s be (?:real|honest)\b|(?:^|[.!?]\s+)honestly,"),
-    ("Knocking down a claim nobody made", r"\b(?:isn['’]t|is not|not|aren['’]t|are not) (?:just|only|merely|simply) [^.!?]{1,80}(?:it['’]s|it is|they['’]re|they are|but)\b"
-                                          r"|\bless (?:about )?[\w\s]{1,25}, more\b"),
-    ("Question and reveal", r"\b(?:the|and the) (?:result|best part|catch|answer|twist)\?\s"),
-    ("Dramatic fragments", r"(?:^|[.!?]\s+)no \w+(?: \w+)?\.\s+no \w+(?: \w+)?\."),
-    ("Decorative metaphor", r"\b(?:rich |complex |vibrant )?tapestry\b|\bnavigat\w+ the (?:\w+ )?(?:landscape|world|complexities)\b|\bembark on\b|\bever-evolving landscape\b"),
-    ("Ideas that act like people", r"\b(?:data|numbers|results|figures) (?:tells?|paints?|speaks?)\b"),
-    ("Dressed-up verbs", r"\b(?:serves?|serving|functions?|stands?|acts) as an?\b|\bboasts?\b"),
-    ("Verbs buried in nouns", r"\b(?:conduct|perform|provide|make|carry out)s? an? (?:\w+ )?(?:analysis|assessment|evaluation|investigation|improvement|decision) (?:of|to|about|on)\b"),
-    ("Empty connectors", r"\b(?:moreover|furthermore|additionally)\b|\bit(?: i|['’])s (?:worth|important to) not(?:ing|e)\b"),
-    ("Label and restate", r"\*\*([A-Z][\w ]{2,30}):?\*\*:?\s+(?:the |this |our )?\1\b"),
-    ("Leftovers", r"\b(?:certainly|sure)! here\b|\bi hope this (?:helps|email finds you)\b|\bwould you like me to\b"
-                  r"|\bas of my last (?:update|knowledge)\b|\bas an ai\b|utm_source=chatgpt\.com|\[(?:insert|your|company|name|link|source)\b[^\]]*\](?!\()"
-                  r"|\binsert (?:source|link|name)\b|\bcontentReference\b|\boaicite\b"),
-]
-
-# Weak evidence: listed only where two or more different ones share a paragraph.
-CLUSTERS: list[tuple[str, str]] = [
-    ("Fashionable filler", r"\b(?:delv(?:e|es|ing)|robust|seamless(?:ly)?|leverag(?:e|es|ing)|crucial|intricate|underscores?|foster(?:s|ing)?"
-                           r"|comprehensive|holistic|empower(?:s|ing)?|vibrant|transformative|innovative|meticulous(?:ly)?|pivotal|effortless(?:ly)?)\b"),
-    ("Empty intensifiers", r"\b(?:genuinely|truly|simply|exactly|literally|incredibly|absolutely|deeply)\b|\bat all\b"),
-]
 
 NUMBER_WORDS = {
     "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
@@ -300,27 +250,6 @@ class Document:
         return bool(words) and f" {' '.join(words)} " in self.word_text
 
 
-# -------------------------------------------------------------------- list
-
-
-def candidates(document: Document) -> list[tuple[int, str, str]]:
-    """Lines worth a look, as (line, pattern, matched words)."""
-    # Quoted blocks are someone else's words, so they are not listed.
-    text = re.sub(r"^[ \t]*>[^\n]*", lambda m: blank(m.group()), document.prose, flags=re.M)
-    found = []
-    for name, pattern in PATTERNS:
-        for match in re.finditer(pattern, text, re.I | re.M):
-            lead = len(match.group()) - len(match.group().lstrip(" ,.!?\n"))
-            found.append((document.line_of(match.start() + lead), name, " ".join(match.group()[lead:].split())))
-    for name, pattern in CLUSTERS:
-        for paragraph in re.finditer(r"(?:[^\n]*\S[^\n]*(?:\n|$))+", text):
-            matches = list(re.finditer(pattern, paragraph.group(), re.I))
-            if len({m.group().lower() for m in matches}) > 1:
-                start = paragraph.start() + matches[0].start()
-                found.append((document.line_of(start), name, ", ".join(dict.fromkeys(m.group().lower() for m in matches))))
-    return sorted(set(found))
-
-
 # ----------------------------------------------------------------- compare
 
 
@@ -495,10 +424,8 @@ def read(path: str) -> Document:
 
 def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(message)s", stream=sys.stderr)
-    parser = argparse.ArgumentParser(description="List lines worth a look, or check what an edit lost.")
+    parser = argparse.ArgumentParser(description="Check what an edit lost.")
     commands = parser.add_subparsers(dest="command", required=True)
-    lister = commands.add_parser("list", help="list lines that may match a pattern")
-    lister.add_argument("files", nargs="+")
     comparer = commands.add_parser("compare", help="compare a file before and after an edit")
     comparer.add_argument("old")
     comparer.add_argument("new")
@@ -507,17 +434,6 @@ def main(argv: list[str] | None = None) -> int:
     options = parser.parse_args(argv)
 
     try:
-        if options.command == "list":
-            for path in options.files:
-                document = read(path)
-                if document.problem:
-                    logging.info("%s: %s", path, document.problem)
-                found = candidates(document)
-                print(f"{path}: {len(found)} to look at. Each is a candidate to judge in its paragraph, not a fault.")
-                for line, name, words in found:
-                    print(f"  line {line}  {name}: {shorten(words)}")
-            logging.info("Most slop matches no word list, so read the whole text as well.")
-            return 0
         old, new = read(options.old), read(options.new)
     except (OSError, UnicodeDecodeError) as error:
         logging.error("%s", error)

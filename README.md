@@ -151,12 +151,9 @@ An agent follows these rules by judgement, so read the result before you publish
 
 ```bash
 python3 skills/ai-slop-remover/scripts/slopcheck.py compare before.md after.md
-python3 skills/ai-slop-remover/scripts/slopcheck.py list draft.md
 ```
 
-`compare` separates what needs a look from losses that the skill allows, such as a dash that went with the words around it. It exits with 1 if anything needs a look. When a number went on purpose, repeat the command with `--allow 2024`. For Python files, it also checks that the code is the same. For other languages it goes by comment markers, so read the diff too. It cannot see a changed unit, name or meaning.
-
-`list` names lines that may match a pattern, with line numbers. It gives no score. Each line is a candidate to judge, and it knows only a few stock phrases: it found nothing in four drafts that a model wrote for the evals.
+It separates what needs a look from losses that the skill allows, such as a dash that went with the words around it. It exits with 1 if anything needs a look. When a number went on purpose, repeat the command with `--allow 2024`. For Python files, it also checks that the code is the same. For other languages it goes by comment markers, so read the diff too. It cannot see a changed unit, name or meaning.
 
 ## Evals
 
