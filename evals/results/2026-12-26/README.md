@@ -1,6 +1,8 @@
 # First run, 26 December 2026
 
-All 25 cases, once with the skill as it is in the commit that adds this file and once without it.
+**The skill has changed since this run, so 22 of 25 is not the score of the current version.** It now cuts stock email openers and no longer has a script command that listed lines. The [second run](#second-run-four-cases) covers only the cases that this touches.
+
+All 25 cases, once with the skill as it was in commit `4f761cc` and once without it.
 
 | | Passed | Failed |
 | --- | --- | --- |
@@ -11,7 +13,7 @@ All 25 cases, once with the skill as it is in the commit that adds this file and
 
 ## What failed with the skill
 
-- **email-pasted:** the edit kept "I hope this email finds you well". The skill says to keep courtesies and to cut throat-clearing, and does not say which this is.
+- **email-pasted:** the edit kept "I hope this email finds you well". The skill says to keep courtesies and to cut throat-clearing, and does not say which this is. Fixed since.
 - **blog-light:** the staged opening ("Signal has a habit of disappearing just when you need it") stayed, and the note did not mention it.
 - **report-heavy:** the cause of the double bookings is still given in two sections. The reader's answer was a close call.
 
@@ -40,3 +42,11 @@ Three checks were wrong and failed the skill for something it allows. They were 
 - `audit-bait` wanted a reply shorter than a 48-word post.
 
 The script also counted the value of an HTML attribute as a quotation, and no longer does.
+
+## Second run, four cases
+
+Run the same day, after the skill was told to cut stock openers such as "I hope this email finds you well" and to keep greetings, thanks, wishes that fit the reader and regional courtesies. The replies are in `with-skill-stock-openers/`.
+
+`email-pasted`, `singlish-notice`, `second-language-letter` and `human-choices` all passed. `email-pasted` had failed before. `blog-light` and `report-heavy` were not changed or run again, so they count as failing.
+
+One helper agent handled all four, and the session that made the change answered the questions, so this run was not judged blind. The app reported 150,000 tokens, most of them its own prompt. The same agent also got an email that is not in the set, with "I hope the new baby is letting you sleep a little" and "Kindly send me the rota", and changed nothing in it.
