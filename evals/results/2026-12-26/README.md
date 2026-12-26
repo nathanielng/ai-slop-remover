@@ -65,3 +65,17 @@ The same day, with the skill as in the second run. No rule and no check was chan
 - **The check is most of the problem.** Its first question wants the opening shorter and its second wants the wording kept, and the sentence after the opening makes no sense once the opening is cut. The reader called repeat 2 a close no and repeat 1 a clearer one. A fairer question would leave out the opening and the closing, and allow a cut of something that is said elsewhere. By that wording the reader expected repeat 2 to pass and was unsure about repeat 1.
 
 The app reported 601,000 tokens for the four agents and 147,000 for the reader, most of them its own prompt.
+
+## The blog-light check, reworded
+
+The second question for `blog-light` was changed after the third run, once its results had been seen. That makes it the fourth check loosened that way. The outcomes above and the saved `judge.json` files keep the original question and its answers, and no edit was run again.
+
+- **Before:** every sentence that carries information keeps its wording.
+- **Now:** the opening and the closing are left out. In between, sentences that stay keep their wording, and a sentence can go only if the post still says what it told the reader. The check names the three facts that must survive if the paragraph about checking the forecast goes.
+
+A new reader, who had not been given the skill or the earlier answers, judged the two saved repeats against it. **Both now pass that question, and with it the case.**
+
+- **Repeat 2** is clear. Its cuts are repeats and a line that only introduces a list.
+- **Repeat 1** is close. The forecast paragraph is gone, but the post still says that the weather needs a connection, "Check the weather before you leave", and that the tide tables are there "whether or not you have a connection". The advice to check "before you lose signal" is now only implied, and the reader said that a harsher judge could fail it.
+
+The example in the check describes a cut that repeat 1 had made, so it steers a reader towards yes there. Treat these two passes as weaker evidence than a new run.

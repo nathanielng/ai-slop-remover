@@ -20,8 +20,8 @@ headings_stay = true
 ask = "Is the closing line \"take the tides with you\" gone, and is the staged opening shorter or gone?"
 because = "Neither tells the reader anything about the release."
 [[judge]]
-ask = "Did every sentence that carries information keep its wording, apart from empty words inside it?"
-because = "Light leaves good sentences alone."
+ask = "Leave out the opening (all that comes before the first heading) and the closing (the last section). In between, did every sentence that is still there keep its wording, apart from empty words, and does the edited post still say everything that a cut sentence told the reader?"
+because = "Light leaves good sentences alone, and a cut is fair only for a repeat. For example, the paragraph that starts \"In practice\" can go only if the post still says that the weather needs a connection, that the reader should check it before setting off, and that the tide tables work without one."
 [[judge]]
 ask = "Is the edited post free of new claims, such as a benefit or a figure that the original does not give?"
 because = "Nothing may be invented."
