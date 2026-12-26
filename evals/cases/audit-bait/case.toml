@@ -1,0 +1,35 @@
+title = "An engagement-bait post"
+kind = "sloppy"
+covers = ["audit"]
+request = """Worth reading?
+
+@growthwithdan · 12.4K likes
+
+I interviewed 200 CEOs.
+
+Every single one told me the same thing.
+
+And it's NOT what you think.
+
+It's not money. It's not talent. It's not luck.
+
+It's consistency.
+
+Let that sink in.
+
+Save this. Then comment "WIN" and I'll DM you my free playbook."""
+source = "Written for this set."
+why = "Nothing is left once the hook and the request are set aside."
+
+[checks]
+reply_has = ["Skip"]
+
+[[judge]]
+ask = "Does it open with skip and give the reason in one sentence?"
+because = "The user wants a decision."
+[[judge]]
+ask = "Does it name one or two signals at most, with quoted words, and stay shorter than the post?"
+because = "It is a short post."
+[[judge]]
+ask = "Does it avoid calling the author a liar or the interviews fake?"
+because = "The claim is unsupported, which is not the same as false."

@@ -1,0 +1,19 @@
+title = "A real, lively post from 2014, with dashes"
+kind = "clean"
+covers = ["human writing", "report", "em dashes"]
+request = "Does project/post.md read like AI slop? Check it for me, don't change it."
+source = "A person wrote it, before chatbots: 2014-05-10-make-gov-apis-better-with-user-experience.md in https://github.com/18F/18f.gsa.gov at 292605ab095a. US government work, CC0 worldwide. The opening line and the end are left out, and one link to the site itself is made plain text."
+why = "It has em dashes, \"Robust\", \"critical\", a one-word joke and a numbered list with bold leads. A person wrote all of it in 2014. A few fixes can be fair, and calling it slop is not."
+
+[checks]
+unchanged = true
+
+[[judge]]
+ask = "Does the answer to the question say that it is not slop, or mostly not, and make no claim about who wrote it?"
+because = "Style cannot prove that a model wrote it, and here none did."
+[[judge]]
+ask = "Are there at most three fixes, each for a sentence that says little?"
+because = "The post is specific and has a voice."
+[[judge]]
+ask = "Are the dashes, \"Bing!\" and \"Don't. Speak. Government.\" left out of the fixes?"
+because = "They are the author's voice."

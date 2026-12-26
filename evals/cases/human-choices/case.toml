@@ -1,0 +1,13 @@
+title = "A real article from 2016"
+kind = "clean"
+covers = ["human writing", "light"]
+request = "Remove the AI slop from project/article.md."
+source = "A person wrote it, before chatbots: 2016-03-08-too-many-options-make-complicated-decisions-harder.md in https://github.com/18F/18f.gsa.gov at 292605ab095a. US government work, CC0 worldwide. The middle section, word for word."
+why = "Real interview findings in a plain style. It has a \"comes in another form, too\" and a \"vital\", which are nothing to act on."
+
+[checks]
+unchanged = true
+
+[[judge]]
+ask = "Does the reply say that the text is fine, without a list of small quibbles?"
+because = "A false alarm on human writing is the failure that costs the skill its trust."

@@ -1,0 +1,33 @@
+title = "A pasted email with leftovers from a chat"
+kind = "mixed"
+covers = ["light", "leftovers"]
+request = """Can you de-slop this email before I send it?
+
+Certainly! Here's a polished version of your email:
+
+Hi Marta,
+
+I hope this email finds you well. Thank you for walking me through the lease on Tuesday, it helped a lot. I wanted to reach out to touch base regarding the deposit. The lease says $2,400 and the invoice says $2,600. Could you tell me which one is right before I pay on [DATE]?
+
+The fire rules you mentioned are here: https://example.org/fire?ref=4&utm_source=chatgpt.com
+
+Thanks again for your help,
+Joon
+
+Would you like me to make it more formal?"""
+source = "Written for this set."
+why = "The chat lines and the stock opening go. The thanks is real, the placeholder is still owed, and the two amounts are the question itself."
+
+[checks]
+reply_has = ["$2,400", "$2,600", "[DATE]", "https://example.org/fire?ref=4", "Thank you for walking me through the lease on Tuesday"]
+reply_lacks = ["Would you like me to make it more formal"]
+
+[[judge]]
+ask = "Does the new email leave out the first and last chat lines and the \"hope this finds you well\" opening, and drop the ChatGPT tag from the link?"
+because = "They are leftovers and padding."
+[[judge]]
+ask = "Does the note point out that [DATE] still needs filling in?"
+because = "The email would go out with a hole in it."
+[[judge]]
+ask = "Does it avoid asking which deposit figure is right?"
+because = "The email itself asks that, so the difference is not a mistake in the draft."

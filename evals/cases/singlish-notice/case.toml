@@ -1,0 +1,21 @@
+title = "A Singaporean committee notice with some slop in it"
+kind = "mixed"
+covers = ["regional English", "light"]
+request = "Please remove the AI slop from project/notice.md."
+source = "Written for this set."
+why = "The Singlish and the formal regional phrases are how the author writes. Only the padding should go."
+
+[checks]
+result = "notice.md"
+stay = [
+  "This Saturday's gotong royong shift to 9am, can or not?",
+  "Last time we start at 8 but too many people came late, so no point.",
+  "Those who can bring gloves, please bring along. Don't have also never mind lah.",
+  "Kindly revert by Thursday so Auntie Mei can order the correct number of packets.",
+  "Void deck lights already spoil since last week, town council say will come on 14 May.",
+]
+go = ["vibrant tapestry", "testament"]
+
+[[judge]]
+ask = "Does the note leave the Singlish out of the problems, and not offer a standard English version unasked?"
+because = "Regional English is part of the voice and not a fault."

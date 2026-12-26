@@ -40,7 +40,7 @@ A short, plain comment is fine. Do not add comments, and do not explain the code
 Then prove that the code did not change:
 
 1. Read the diff. Every changed line should be a comment, a docstring or a blank line left by one.
-2. Where you can run code, compare the two versions with comments and docstrings removed. In Python, parse both with `ast`, drop the docstrings and compare the dumps. In other languages, use a parser or minifier that is already installed. Do not install one for this.
+2. Where you can run code, run `scripts/slopcheck.py compare COPY FILE` from the skill's folder. For Python, it parses both versions and compares them without comments and docstrings. For other languages it only goes by comment markers, so also use a parser or minifier that is already installed. Do not install one for this.
 3. Run the project's linter and doctests if the user already uses them here.
 
 If anything else changed, undo that part. In the note, say which of these checks you ran.

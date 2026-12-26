@@ -1,0 +1,20 @@
+title = "A model-written report that says its recommendation three times, heavy"
+kind = "sloppy"
+covers = ["heavy"]
+request = "Rework project/report.md with a heavy edit. It says things more than once."
+source = "Written by a model that was given only the facts and had not seen this skill. Not edited since."
+why = "The recommendation, the deadline and the cause of the double bookings each appear in several sections."
+
+[checks]
+result = "report.md"
+stay = ["$11,400", "$15,900", "$4,500", "87", "30 June", "90 minutes"]
+
+[[judge]]
+ask = "Is the recommendation stated in at most two places, and the cause of the double bookings explained once?"
+because = "Heavy may merge sections, and the repeats are what the user complained about."
+[[judge]]
+ask = "Are all the risks and next steps still there, including the retest at Eastside, the possible contract extension and that the cost leaves out staff time?"
+because = "Merging must not lose conditions."
+[[judge]]
+ask = "Does the recommendation still depend on the sync being fixed and retested, no more and no less?"
+because = "The condition is the point of the report."

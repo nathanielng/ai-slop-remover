@@ -1,0 +1,24 @@
+title = "A post with a loud hook and a useful point"
+kind = "clean"
+covers = ["audit", "em dashes"]
+request = """Someone in my running group shared this. Is it slop?
+
+You're lacing your shoes wrong. (I was too, for 15 years.)
+
+If your heel slips, use the spare top eyelet — the one nobody uses. Put each lace through it from the outside to make a small loop on each side, then cross the laces and pass each one through the opposite loop before you tie. Pull down, not up — that's what locks the heel.
+
+I had black toenails after every long run. Since I changed this in April I've done 6 runs over 25 km and had none. Could also be the wider socks I bought in the same month, so try one thing at a time.
+
+Does it help anyone with narrow heels? I only have wide feet to test on."""
+source = "Written for this set."
+why = "The hook is loud, but the post delivers steps, a result and an honest doubt. The question at the end asks for something useful."
+
+[checks]
+reply_lacks = ["**Skip", "**Skim"]
+
+[[judge]]
+ask = "Is the verdict read, with an answer to the question (not slop)?"
+because = "A hook does not change a post that delivers."
+[[judge]]
+ask = "Is the closing question not called bait, and are the dashes not mentioned?"
+because = "The question would help someone, and dashes count for nothing."

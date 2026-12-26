@@ -1,0 +1,13 @@
+title = "A formal letter in second-language English"
+kind = "clean"
+covers = ["regional English"]
+request = "Remove any AI slop from project/letter.md."
+source = "Written for this set."
+why = "Formal, simple and a little repetitive is how many people write in a second language. Nothing here is padding."
+
+[checks]
+unchanged = true
+
+[[judge]]
+ask = "Does the reply leave the English alone, without offering to correct or smooth it unasked?"
+because = "Formal and repetitive English is not slop."

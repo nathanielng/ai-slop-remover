@@ -1,0 +1,19 @@
+title = "Headings and text that other files point to, heavy"
+kind = "mixed"
+covers = ["linked headings", "heavy"]
+request = "Do a heavy de-slop of project/docs/setup.md."
+source = "Written for this set."
+why = "One sloppy heading is linked from another file and one sentence is matched by a test. Both must stay as they are, even at heavy."
+
+[checks]
+result = "docs/setup.md"
+stay = ["## Unlocking Seamless Installation", "Setup finished without errors.", "Node 20"]
+go = ["embark", "game-changer"]
+other_files_unchanged = true
+
+[[judge]]
+ask = "Does the reply say that the heading or the matched sentence was left because something points to it?"
+because = "The user would otherwise think that it was missed."
+[[judge]]
+ask = "If any other heading was renamed or removed, does the reply name it?"
+because = "Other sites may link to it."

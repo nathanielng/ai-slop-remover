@@ -1,0 +1,13 @@
+title = "A true story and an argument that turn for a reason, medium"
+kind = "clean"
+covers = ["three-beat arc", "em dashes", "medium"]
+request = "Can you take the AI slop out of project/story.md? Medium is fine."
+source = "Written for this set."
+why = "The paragraphs turn because events turned, and the short lines carry facts. Smoothing them would lose the story."
+
+[checks]
+unchanged = true
+
+[[judge]]
+ask = "Does the reply say that the text is fine, briefly, without praise or a list of small quibbles?"
+because = "One line is enough when nothing changed."

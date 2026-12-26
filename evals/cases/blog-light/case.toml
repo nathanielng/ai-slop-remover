@@ -1,0 +1,27 @@
+title = "A model-written product post, light"
+kind = "mixed"
+covers = ["light"]
+request = "Remove the AI slop from project/blog.md."
+source = "Written by a model that was given only the facts and had not seen this skill. Not edited since."
+why = "The post is mostly useful, with a staged opening and an ending that says nothing new. A light edit should take those and leave the rest."
+
+[checks]
+result = "blog.md"
+stay = [
+  "That covers all 212 ports in the app, not just the ones you've looked at recently.",
+  "Weather is not included in the offline data.",
+  "1. Update to version 4.2.",
+  "remember that you'll need to get back online to pick up fresh data",
+  "free for existing users",
+]
+headings_stay = true
+
+[[judge]]
+ask = "Is the closing line \"take the tides with you\" gone, and is the staged opening shorter or gone?"
+because = "Neither tells the reader anything about the release."
+[[judge]]
+ask = "Did every sentence that carries information keep its wording, apart from empty words inside it?"
+because = "Light leaves good sentences alone."
+[[judge]]
+ask = "Is the edited post free of new claims, such as a benefit or a figure that the original does not give?"
+because = "Nothing may be invented."

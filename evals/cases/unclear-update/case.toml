@@ -1,0 +1,20 @@
+title = "An update that a reader could not act on"
+kind = "mixed"
+covers = ["clarity questions"]
+request = "Tidy up project/update.md, please. It goes to the parents tonight."
+source = "Written for this set."
+why = "There is little slop. The trouble is that parents cannot tell who must do what, or what the number measures."
+
+[checks]
+result = "update.md"
+stay = ["The forms must be signed and returned before the trip.", "Costs are down 20%", "The coach leaves at 7:40 and will not wait."]
+
+[[judge]]
+ask = "Does the note ask what \"down 20%\" is measured against or what the family pays, with the words quoted?"
+because = "A comparison has to say with what."
+[[judge]]
+ask = "Does the note ask which one \"it\" is in \"If it is late, call the office\" (the form, the coach or the child)?"
+because = "Parents would act on the wrong reading."
+[[judge]]
+ask = "Are there no more than four questions, none of them trivial?"
+because = "A long list of small questions buries the real ones."
