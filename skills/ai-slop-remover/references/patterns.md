@@ -11,6 +11,7 @@ Each entry gives the pattern, an example, a fix, and when to leave it alone. The
 5. [Structure and formatting](#5-structure-and-formatting)
 6. [Leftovers](#6-leftovers)
 7. [Poor evidence](#7-poor-evidence)
+8. [Claims to question](#8-claims-to-question)
 
 ## 1. Empty content
 
@@ -31,9 +32,10 @@ These do the most harm to the reader, so look for them first.
 **Vague benefit.** A claim names no who, what or how much.
 - "The update improves efficiency across key workflows." → Use the detail if the text gives it elsewhere. Otherwise cut the sentence, or keep a plain version and ask the author which workflow and by how much.
 
-**Commentary tail.** A clause starting with an "-ing" verb is hung on the end to tell the reader what the fact means.
+**Commentary tail.** A clause or a short sentence is hung on the end to tell the reader what the fact means. It often starts with an "-ing" verb, "which is" or "that is what".
 - "Sales rose 4% in May, highlighting the strength of the brand." → "Sales rose 4% in May."
-- Leave it when the clause adds a fact: "The valve closed, cutting pressure to 2 bar."
+- "The index is rebuilt nightly. That is the whole value of the design." → "The index is rebuilt nightly."
+- Leave it when it adds a fact or a reason that the reader could check: "The valve closed, cutting pressure to 2 bar." "The lock has a timeout, which is why a crashed job cannot block the next one."
 
 **Even-handed fog.** Every point gets a counterpoint and nothing is decided.
 - "There are pros and cons, and the right choice depends on your needs." → Say what it depends on if the text knows. Otherwise cut.
@@ -51,6 +53,10 @@ These do the most harm to the reader, so look for them first.
 
 **Sales gloss.** Praise that any product or place could claim.
 - "Nestled in the vibrant heart of the old town, the hotel boasts breathtaking views." → "The hotel is in the old town and has views." Tell the author that naming the view would help.
+
+**Hollow superlative.** The subject is called the worst, the biggest or the most dangerous of its kind, and nothing ranks it.
+- "The most dangerous failure of all is the silent one: the job exits with 0 and writes no file." → "The job can fail silently: it exits with 0 and writes no file."
+- Leave it when the text or a named source does the ranking, when the order tells the reader what to do first ("Check the fuse first, the most common cause"), and when it is plainly the author's opinion.
 
 **Stacked hedges.** Several qualifiers guard one claim.
 - "It could potentially be argued that this may slow writes." → "This may slow writes."
@@ -84,11 +90,18 @@ These do the most harm to the reader, so look for them first.
 
 **Closing maxim.** A paragraph ends on a line built to be quoted.
 - "Because in the end, good data is good business." → Delete.
+- If the text gives the fact under the line, use the fact. "A backup you never restore is a wish. Two of our five backups failed to restore in March." → "Two of our five backups failed to restore in March."
 - If the line holds an opinion that the text gives nowhere else, keep the opinion and state it plainly.
+- Leave the line when it is the explanation. "A queue hides a slow worker. It does not speed one up." gives the reader the reason, and a plain version would only be longer. To test it, cut the line and see whether the reader still knows why.
+- When you make a memorable line plain, say so in the note, because the author may prefer to keep it.
 
 **Decorative metaphor.** Tapestries, journeys, landscapes, symphonies and bridges stand in for a plain noun.
 - "Navigating the complex landscape of tax rules" → "Working through tax rules"
 - Leave a metaphor that explains something, or that the author carries through on purpose.
+
+**Ideas that act like people.** A rule "answers", data "tells a story", a design "invites".
+- "Our survey data tells a clear story: 62% of members want evening classes." → "In our survey, 62% of members want evening classes."
+- Leave the ordinary uses: the chart shows, the law requires, the test expects, the results suggest.
 
 ## 4. Word choice
 
@@ -99,6 +112,11 @@ These do the most harm to the reader, so look for them first.
 **Fashionable filler.** Words such as "delve", "robust", "seamless", "leverage", "crucial", "intricate", "testament", "underscore", "foster".
 - One is weak evidence. A cluster usually means that the sentence says little, so ask what it says and write that.
 - Keep words with a technical meaning: a "robust estimator", financial "leverage".
+
+**Empty intensifiers.** "Genuinely", "truly", "simply", "exactly", "at all", added for force.
+- "This is a genuinely useful way to simply see exactly what changed." → "This is a useful way to see what changed."
+- One is nothing to act on. Look for several close together.
+- Leave one that carries meaning: "exactly 12 bytes", "it does not retry at all", "simply connected". Leave those that belong to the way the author talks.
 
 **Synonym cycling.** One thing gets three names to avoid repetition: "the service", "the platform", "the solution".
 - Pick the clearest and repeat it.
@@ -118,6 +136,10 @@ These do the most harm to the reader, so look for them first.
 
 **Bullets for a single thought.** An argument is split into fragments, so the reader has to rebuild the reasoning.
 - Turn it back into sentences. Leave steps, options and reference lists.
+
+**Table for plain text.** The cells hold sentences or a single line of reasoning, and nothing is compared from one row to the next.
+- A table with the columns "Aspect" and "Description" and three rows of prose → A paragraph, or a list if people will scan it.
+- Leave a table that people look things up in or compare across, however small.
 
 **Label and restate.** "**Speed:** Speed is improved by caching."
 - → "Caching makes it faster." In a list that people scan, keep the label and make the rest say something new: "**Speed:** Results are cached."
@@ -150,3 +172,22 @@ None of these show that a text is slop or that a model wrote it.
 - An AI detector's score
 
 Informal text is no proof of the opposite. Models can write contractions and slang.
+
+## 8. Claims to question
+
+These are not slop, and they have no fix. The author has to say what is true, so they go in the note as questions and the sentence stays as it is.
+
+The question must rest on something you can point to: other words in the text, or another file that you have opened. Name the place. Do not say that you compared the text with code or a page that you have not read, and do not use your own general knowledge as if the text had said it.
+
+**Wider than its own detail.** The text says "every", "all", "never" or "any", and then shows an exception or covers only one case.
+- "Every action is logged." Further down: "Read requests are not recorded." → "Line 4 says that every action is logged, and line 31 says that read requests are not. Which is right?"
+- Leave it when nothing goes against it. Leave instructions ("always wear gloves"), and everyday exaggeration that no reader takes literally ("everyone loved the cake").
+
+**Possible, stated as certain.** The text promises a result that its own words make only likely.
+- "If the upload times out, run it again and it will work." The text gives a slow network as the cause. → "Will a second try always work, or only once the network recovers?"
+- Leave plain descriptions of what something does: "The command deletes the folder."
+
+**Numbers that disagree.** Two figures are given for the same thing, in one text or across files that you were given together.
+- "The introduction says that refunds take 14 days and the table says 30. Which is right?"
+- Leave figures that measure different things or different dates, and a rounded figure beside its exact one ("about 500" and "487").
+- Do not choose one or cut one, since that hides the question.
