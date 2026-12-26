@@ -34,11 +34,11 @@ A rewrite is light unless you ask for more. Add "medium" or "heavy" to your requ
 
 | Strength | What changes |
 | --- | --- |
-| Light (default) | Empty sentences, claims credited to nobody, flattery, chat leftovers and repetition go. The other sentences, their dashes and the layout stay. |
+| Light (default) | Empty sentences, claims credited to nobody, flattery, chat leftovers and repetition go. The other sentences and the layout stay. |
 | Medium | Sentences are also reworked where weak signs gather, along with uneven rhythm, repeated openings and chopped-up bullets. |
 | Heavy | Paragraphs and sections can also be merged, split and reordered. |
 
-The facts stay the same at every strength, and nothing is invented. Regional English stays too, so "can or not?" and "kindly revert by Friday" are left as the author wrote them.
+The facts stay the same at every strength, and nothing is invented. Em dashes stay too, and a check or an audit never counts them as a problem. Regional English is also kept, so "can or not?" and "kindly revert by Friday" are left as the author wrote them.
 
 ## Install
 
@@ -77,7 +77,7 @@ For something you are reading, paste the text or give a link and ask "is this wo
 
 - **Invent details.** If a sentence is vague, the skill cuts it or says it plainly, then tells you what is missing.
 - **Change quotations, code, commands or names.** Links stay too, except for a ChatGPT tracking tag on the end.
-- **Judge who wrote the text.** An audit rates how useful a piece is to you. Dashes, formal grammar and words like "crucial" also appear in good human writing, so one of them alone does not trigger an edit.
+- **Judge who wrote the text.** An audit rates how useful a piece is to you. Formal grammar and words like "crucial" also appear in good human writing, so one of them alone does not trigger an edit.
 - **Fact-check a post.** An audit points out claims that the text does not support. It does not prove them true or false.
 - **Promise to pass an AI detector.** Detectors make mistakes, and one study found that they flagged 61% of essays by non-native English writers.
 

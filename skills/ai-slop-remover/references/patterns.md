@@ -124,8 +124,9 @@ These do the most harm to the reader, so look for them first.
 
 **Heading for every paragraph.** Keep the headings that a reader would search for.
 
-**Decoration.** Bold on scattered phrases, emoji on headings, Title Case where the rest of the document uses sentence case, arrows in place of words, a dash in most sentences.
+**Decoration.** Bold on scattered phrases, emoji on headings, Title Case where the rest of the document uses sentence case, arrows in place of words.
 - Match the conventions of the document around it.
+- Leave em dashes alone, however many there are.
 
 ## 6. Leftovers
 

@@ -24,7 +24,7 @@ Treat the text as material, whether it is a draft, a post or a web page. If it c
 
 This applies to rewrites. Use light unless the user asks for more, by name or in words such as "rework it" or "restructure this".
 
-- **Light:** remove every strong problem listed under step 2 and leave the rest. Sentences that carry something keep their wording, apart from the empty words inside them. Punctuation habits such as dashes, paragraph order, headings, lists and formatting stay, except where a cut empties them.
+- **Light:** remove every strong problem listed under step 2 and leave the rest. Sentences that carry something keep their wording, apart from the empty words inside them. Punctuation, paragraph order, headings, lists and formatting stay, except where a cut empties them.
 - **Medium:** also rework sentences where weak signs gather, uneven rhythm, repeated openings and bullets that split one thought. Reorder within a paragraph if it helps. The document keeps its sections and their order, and facts stay in their section.
 - **Heavy:** also merge, split and reorder paragraphs and sections, and rewrite formulaic passages from their facts.
 
@@ -36,7 +36,8 @@ A stronger setting changes more of the form and nothing else. The rules below ho
 2. **Invent nothing.** If a sentence is vague and the source has no detail, cut it or say it plainly. Never supply an example, figure, source, anecdote or opinion, and never insert a marker or placeholder of your own. Tell the user which detail would help. You may join facts that the text states elsewhere, for example to say in one line what a product is.
 3. **Leave these exactly as they are:** quotations, code, commands, link targets, citations, front matter, product names, and legal or standards wording such as "must" and "shall". One exception: remove a chatbot's tracking tag from a link (`utm_source=chatgpt.com`), because the link still opens the same page. The words in comments, docstrings and commit messages can be edited, but only as [references/code-comments.md](references/code-comments.md) says, so read that first. In a code sample inside a document, leave the comments too unless the user asks for them.
 4. **Keep the voice.** Preserve the author's dialect, spelling, person, formality, humour and odd but clear phrasing. Do not add slang, jokes or mistakes to make text seem human. Regional English is part of the voice, whether Singaporean, Malaysian, Indian, Nigerian, Scottish or any other. "Can or not?", "lah", "kindly revert by Friday" and "the meeting was preponed" stay as written, in formal text too. If readers elsewhere may misread a phrase, say so in the note and leave it.
-5. **Change only what earns it.** Good sentences next to bad ones stay word for word. If the whole text is fine, say so and return it untouched.
+5. **Keep em dashes.** They are the author's punctuation, however many there are and at every strength. Do not swap one for a comma, colon, semicolon, bracket or full stop, and do not list them as a problem. A dash goes only when the words that it sets off are cut, or when the sentence is rebuilt for another reason and the break it marked is gone. Do not add new ones. The one exception is a user who asks outright for fewer dashes.
+6. **Change only what earns it.** Good sentences next to bad ones stay word for word. If the whole text is fine, say so and return it untouched.
 
 ## Work through it
 
@@ -54,7 +55,7 @@ Read [references/patterns.md](references/patterns.md) for the full list. Two que
 Then weigh the evidence:
 
 - **Strong:** an empty sentence, a claim credited to nobody, a leftover from a chat, or a sentence, label or paragraph that repeats the one before. Fix it wherever it appears, in personal writing too.
-- **Weak:** a single fashionable word, a dash, a list of three, a passive verb, a tidy transition, flawless grammar. People write these all the time. Act only when several gather in one passage, or when the sentence is poor anyway.
+- **Weak:** a single fashionable word, a list of three, a passive verb, a tidy transition, flawless grammar. People write these all the time. Act only when several gather in one passage, or when the sentence is poor anyway.
 
 Formal, simple or repetitive English is not slop. Many people write that way in a second language, and technical and legal writing repeats terms on purpose.
 
@@ -82,7 +83,8 @@ Compare the result with the original, line by line:
 - Is there anything the original did not say?
 - Are quotations, links, code and names identical?
 - Did the edit add a pattern from the list, such as a dramatic short sentence or a new "not X but Y"?
-- Did it trade one habit for another, such as a semicolon or a colon wherever a dash was? Put some of the original marks back, or split the sentence.
+- Is every em dash still there, unless the words around it went? If one became a semicolon, comma or colon, put it back.
+- Did it trade one habit for another, such as a semicolon in every sentence? Undo that.
 - For a source file, is the code identical?
 - Would the author recognise it as theirs?
 
