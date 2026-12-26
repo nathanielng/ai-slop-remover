@@ -2,9 +2,13 @@
 
 A skill for coding agents that finds AI slop in prose and rewrites it. It cuts padding, unsupported claims and stock phrasing, and it keeps the author's facts and voice. It works in Claude Code, Kiro and Codex, which all read the same `SKILL.md` format.
 
-It covers prose only: READMEs, docs, blog posts, emails and reports. It does not clean up source code.
+It can also audit a post or article that someone else wrote, and tell you whether to read, skim or skip it.
 
-## Example
+It covers READMEs, docs, blog posts, emails, reports, social posts and web articles, along with the words in code comments, docstrings and commit messages. It never changes the code itself.
+
+## Examples
+
+### Rewriting a draft
 
 Before:
 
@@ -13,6 +17,28 @@ Before:
 After:
 
 > Our tool copies your database every six hours.
+
+### Auditing a post
+
+The post:
+
+> 99% of runners get this wrong. I studied 100+ training plans. Here's what nobody tells you: rest is training. Read that again. Agree? Comment PLAN and I'll send you mine.
+
+The audit, shortened:
+
+> **Skip.** Its only point is that rest matters, and it doesn't say how much or when. It names none of the 100 plans, and anything useful is held back for a comment.
+
+## How much it changes
+
+A rewrite is light unless you ask for more. Add "medium" or "heavy" to your request to change that.
+
+| Strength | What changes |
+| --- | --- |
+| Light (default) | Empty sentences, claims credited to nobody, flattery, chat leftovers and repetition go. The other sentences, their dashes and the layout stay. |
+| Medium | Sentences are also reworked where weak signs gather, along with uneven rhythm, repeated openings and chopped-up bullets. |
+| Heavy | Paragraphs and sections can also be merged, split and reordered. |
+
+The facts stay the same at every strength, and nothing is invented. Regional English stays too, so "can or not?" and "kindly revert by Friday" are left as the author wrote them.
 
 ## Install
 
@@ -39,13 +65,20 @@ Ask in your own words, such as "remove the AI slop from docs/intro.md", or call 
 - Claude Code and Kiro: `/ai-slop-remover docs/intro.md`
 - Codex: `$ai-slop-remover docs/intro.md`
 
+To set the strength, add it: `/ai-slop-remover docs/intro.md medium`.
+
 Ask it to "check" a file and it lists the problems without changing anything. Ask it to "fix" or "rewrite" one and it edits the file, so commit your work first if you want to compare.
+
+In a source file, it edits only the comments and docstrings, then checks that the code is the same as before. Linter directives, licence headers, doctests and commit trailers such as `Signed-off-by:` stay as they are. For a commit message, it gives you the new text and amends nothing unless you ask.
+
+For something you are reading, paste the text or give a link and ask "is this worth reading?" The answer starts with read, skim or skip, then gives the useful points and what gets in their way. A link works only if your agent can open the page, and many social sites need a sign-in, so pasting is safer.
 
 ## What it will not do
 
 - **Invent details.** If a sentence is vague, the skill cuts it or says it plainly, then tells you what is missing.
 - **Change quotations, code, commands or names.** Links stay too, except for a ChatGPT tracking tag on the end.
-- **Judge who wrote the text.** Dashes, formal grammar and words like "crucial" also appear in good human writing, so one of them alone does not trigger an edit.
+- **Judge who wrote the text.** An audit rates how useful a piece is to you. Dashes, formal grammar and words like "crucial" also appear in good human writing, so one of them alone does not trigger an edit.
+- **Fact-check a post.** An audit points out claims that the text does not support. It does not prove them true or false.
 - **Promise to pass an AI detector.** Detectors make mistakes, and one study found that they flagged 61% of essays by non-native English writers.
 
 An agent follows these rules by judgement, so read the result before you publish it.
@@ -53,6 +86,8 @@ An agent follows these rules by judgement, so read the result before you publish
 ## How it is organised
 
 - [`SKILL.md`](skills/ai-slop-remover/SKILL.md) has the rules and the steps.
+- [`references/audit.md`](skills/ai-slop-remover/references/audit.md) covers posts and articles: how to choose the verdict, the signals, and when a hook or a question is fine.
+- [`references/code-comments.md`](skills/ai-slop-remover/references/code-comments.md) covers comments, docstrings and commit messages: what to protect and how to check that the code did not change.
 - [`references/patterns.md`](skills/ai-slop-remover/references/patterns.md) lists the patterns, each with an example, a fix and when to leave it alone.
 
 ## Sources
@@ -66,6 +101,8 @@ The guidance is written from scratch and draws on these:
 - [Delving into LLM-assisted writing in biomedical publications through excess vocabulary](https://arxiv.org/abs/2406.07016): how word fashions shifted across millions of abstracts, and why that says little about a single text.
 - [TechCrunch on Wikipedia's guide to AI writing](https://techcrunch.com/2025/11/20/the-best-guide-to-spotting-ai-writing-comes-from-wikipedia/): patterns that Wikipedia's editors report.
 - [AI detectors biased against non-native English writers](https://hai.stanford.edu/news/ai-detectors-biased-against-non-native-english-writers): the source of the 61% figure.
+- [Meta on engagement bait](https://transparency.meta.com/en-gb/features/approach-to-ranking/content-distribution-guidelines/engagement-bait/): what counts as asking for a reaction, and the exceptions for petitions, fundraising and missing people.
+- [Google on helpful, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content): questions about first-hand knowledge, exaggerated headlines and whether readers learn enough.
 
 The skill format follows the [Agent Skills specification](https://agentskills.io/specification).
 
