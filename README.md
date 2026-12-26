@@ -2,6 +2,8 @@
 
 A skill for coding agents that finds AI slop in prose and rewrites it. It cuts padding, unsupported claims and stock phrasing, and it keeps the author's facts and voice. It works in Claude Code, Kiro and Codex, which all read the same `SKILL.md` format.
 
+It also points out sentences that a reader could not follow, and leaves you to fix them.
+
 It can also audit a post or article that someone else wrote, and tell you whether to read, skim or skip it.
 
 It covers READMEs, docs, blog posts, emails, reports, social posts and web articles, along with the words in code comments, docstrings and commit messages. It never changes the code itself.
@@ -17,6 +19,19 @@ Before:
 After:
 
 > Our tool copies your database every six hours.
+
+### Flagging what is unclear
+
+The draft:
+
+> The implementation resulted in a 30% improvement, which significantly reduced support tickets.
+
+From the note:
+
+> - "a 30% improvement": in what? Run time, failure rate or something else, and compared with when?
+> - "which significantly reduced support tickets": what ties the drop to this change?
+
+The draft itself stays as it was, because a rewrite would be a guess.
 
 ### Auditing a post
 
@@ -39,6 +54,12 @@ A rewrite is light unless you ask for more. Add "medium" or "heavy" to your requ
 | Heavy | Paragraphs and sections can also be merged, split and reordered. |
 
 The facts stay the same at every strength, and nothing is invented. Em dashes stay too, and a check or an audit never counts them as a problem. Regional English is also kept, so "can or not?" and "kindly revert by Friday" are left as the author wrote them.
+
+## Whose style wins
+
+If you give it a style guide or a sample of your writing, it follows the first of these that covers the point: what you ask for now, the style guide, your samples, the draft, then its own preferences. This applies to the sentences it is already changing. It names other mismatches with a guide in the note and leaves them.
+
+Em dashes stay even if the guide bans them, unless you ask outright for fewer. A sample shows how you write, and nothing in it is copied into the text.
 
 ## Install
 
@@ -70,6 +91,8 @@ To set the strength, add it: `/ai-slop-remover docs/intro.md medium`.
 Ask it to "check" a file and it lists the problems without changing anything. Ask it to "fix" or "rewrite" one and it edits the file, so commit your work first if you want to compare.
 
 In a source file, it edits only the comments and docstrings, then checks that the code is the same as before. Linter directives, licence headers, doctests and commit trailers such as `Signed-off-by:` stay as they are. For a commit message, it gives you the new text and amends nothing unless you ask.
+
+Every check and rewrite ends with a look for unclear sentences: who has to act, what a number measures, what "it" refers to, and whether one thing really caused another. For a long document that must stand alone, such as a README or a report, it also reads as someone who has only that document, and flags terms and steps that it never explains.
 
 For something you are reading, paste the text or give a link and ask "is this worth reading?" The answer starts with read, skim or skip, then gives the useful points and what gets in their way. A link works only if your agent can open the page, and many social sites need a sign-in, so pasting is safer.
 
