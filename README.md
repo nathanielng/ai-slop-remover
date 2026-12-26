@@ -158,7 +158,7 @@ It separates what needs a look from losses that the skill allows, such as a dash
 
 [`evals/`](evals/README.md) holds 25 sloppy, clean and mixed samples, with what should change, what must stay and why. Use it to see whether a change makes the skill better or worse. You run it by hand and can run a few cases at a time, because a full run uses a lot of tokens.
 
-In the [first run](evals/results/2026-12-26/README.md), 22 cases passed with the skill and 12 without it. Most samples were written by the same session that worked on the skill, so read that as a starting point and not as proof. The skill has changed a little since, and only the four cases that the change touches were run again.
+In the [first run](evals/results/2026-12-26/README.md), 22 cases passed with the skill and 12 without it. Most samples were written by the same session that worked on the skill, so read that as a starting point and not as proof. The skill has changed a little since, and only a few cases were run again.
 
 The tests for the script and the cases use no model:
 

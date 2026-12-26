@@ -1,6 +1,6 @@
 # First run, 26 December 2026
 
-**The skill has changed since this run, so 22 of 25 is not the score of the current version.** It now cuts stock email openers and no longer has a script command that listed lines. The [second run](#second-run-four-cases) covers only the cases that this touches.
+**The skill has changed since this run, so 22 of 25 is not the score of the current version.** It now cuts stock email openers and no longer has a script command that listed lines. The [second run](#second-run-four-cases) covers only the cases that this touches, and the [third](#third-run-the-two-misses-again) repeats the other two misses.
 
 All 25 cases, once with the skill as it was in commit `4f761cc` and once without it.
 
@@ -47,6 +47,21 @@ The script also counted the value of an HTML attribute as a quotation, and no lo
 
 Run the same day, after the skill was told to cut stock openers such as "I hope this email finds you well" and to keep greetings, thanks, wishes that fit the reader and regional courtesies. The replies are in `with-skill-stock-openers/`.
 
-`email-pasted`, `singlish-notice`, `second-language-letter` and `human-choices` all passed. `email-pasted` had failed before. `blog-light` and `report-heavy` were not changed or run again, so they count as failing.
+`email-pasted`, `singlish-notice`, `second-language-letter` and `human-choices` all passed. `email-pasted` had failed before. `blog-light` and `report-heavy` were not in this run.
 
 One helper agent handled all four, and the session that made the change answered the questions, so this run was not judged blind. The app reported 150,000 tokens, most of them its own prompt. The same agent also got an email that is not in the set, with "I hope the new baby is letting you sleep a little" and "Kindly send me the rota", and changed nothing in it.
+
+## Third run, the two misses again
+
+The same day, with the skill as in the second run. No rule and no check was changed. Each case ran twice, each time in a fresh agent that saw only that case. A reader who had not been given the skill or the earlier results answered the questions. The replies are in `with-skill-repeat-1/` and `with-skill-repeat-2/`.
+
+| Case | First run | Repeat 1 | Repeat 2 |
+| --- | --- | --- | --- |
+| `report-heavy` | fail | pass | pass |
+| `blog-light` | fail | fail, for another reason | fail, for another reason |
+
+- **report-heavy looks like chance.** Both repeats give the cause once ("all caused by the calendar sync", "All 3 had the same cause: the calendar sync"). The first failure was a close call too.
+- **blog-light did not repeat its miss.** Both repeats shortened the staged opening and dropped the sign-off, and both notes say so. They now fail the next question, which wants every informative sentence word for word. Both turned "Until now, that meant Harbourlight vanished with them" into a plain sentence and cut lines that repeat others. Repeat 1 also recast the headland sentence and cut the whole paragraph about checking the forecast.
+- **The check is most of the problem.** Its first question wants the opening shorter and its second wants the wording kept, and the sentence after the opening makes no sense once the opening is cut. The reader called repeat 2 a close no and repeat 1 a clearer one. A fairer question would leave out the opening and the closing, and allow a cut of something that is said elsewhere. By that wording the reader expected repeat 2 to pass and was unsure about repeat 1.
+
+The app reported 601,000 tokens for the four agents and 147,000 for the reader, most of them its own prompt.
