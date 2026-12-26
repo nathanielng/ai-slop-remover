@@ -47,7 +47,7 @@ These do the most harm to the reader, so look for them first.
 **Unnamed authority.** "Experts say", "studies show", "it is widely regarded".
 - Name the source if the text gives it. Otherwise drop the borrowed authority and look at what is left:
   - A claim about this subject ("a restore takes up to an hour") stays. Tell the author it needs support.
-  - A general finding ("teams that rest ship faster") or a truism ("focus matters") goes. Tell the author, who may have the source.
+  - A general finding or sweeping claim ("most founders fail at pricing", "teams that rest ship faster") or a truism ("focus matters") goes. Tell the author, who may have the source.
 
 **Sales gloss.** Praise that any product or place could claim.
 - "Nestled in the vibrant heart of the old town, the hotel boasts breathtaking views." → "The hotel is in the old town and has views." Tell the author that naming the view would help.
@@ -55,6 +55,12 @@ These do the most harm to the reader, so look for them first.
 **Stacked hedges.** Several qualifiers guard one claim.
 - "It could potentially be argued that this may slow writes." → "This may slow writes."
 - Keep one hedge if the original was unsure. Removing all of them changes the claim.
+
+**Flattery.** Praise for the reader or their question that would fit anyone. "Great question!", "You're absolutely right", "As a forward-thinking leader, you know..."
+- "What a fantastic question! The limit is 50 users." → "The limit is 50 users."
+- "You're absolutely right to think about this" agrees with nothing. → Delete.
+- Praise can carry an answer, so keep that part: "You're absolutely right, the date was wrong" → "You're right, the date was wrong."
+- Leave thanks, and praise that names what was good, as the writer put it: "Great catch on the null check. It would have crashed on empty files."
 
 **False candour.** "Honestly", "let's be real", "here's the thing", used to sound frank.
 - Delete, unless it is how this author talks.
@@ -78,6 +84,7 @@ These do the most harm to the reader, so look for them first.
 
 **Closing maxim.** A paragraph ends on a line built to be quoted.
 - "Because in the end, good data is good business." → Delete.
+- If the line holds an opinion that the text gives nowhere else, keep the opinion and state it plainly.
 
 **Decorative metaphor.** Tapestries, journeys, landscapes, symphonies and bridges stand in for a plain noun.
 - "Navigating the complex landscape of tax rules" → "Working through tax rules"
@@ -104,6 +111,11 @@ These do the most harm to the reader, so look for them first.
 **Same shape everywhere.** Each paragraph has a topic sentence, three supports and a wrap-up, or every section is the same length.
 - Merge thin sections and let the important one be longer.
 
+**Same opening again.** Several paragraphs or bullets in a row start with the same word or frame.
+- "By caching results, we save time. By batching writes, we save disk. By pruning logs, we save space." → "Caching results saves time. Batched writes are easier on the disk, and pruned logs take less space."
+- Start each one with what is new in it, or merge the ones that make the same move. Do not hide the repeat behind a connector or a synonym.
+- Leave numbered steps, reference entries, legal clauses and a refrain that the author chose.
+
 **Bullets for a single thought.** An argument is split into fragments, so the reader has to rebuild the reasoning.
 - Turn it back into sentences. Leave steps, options and reference lists.
 
@@ -112,8 +124,9 @@ These do the most harm to the reader, so look for them first.
 
 **Heading for every paragraph.** Keep the headings that a reader would search for.
 
-**Decoration.** Bold on scattered phrases, emoji on headings, Title Case where the rest of the document uses sentence case, arrows in place of words, a dash in most sentences.
+**Decoration.** Bold on scattered phrases, emoji on headings, Title Case where the rest of the document uses sentence case, arrows in place of words.
 - Match the conventions of the document around it.
+- Leave em dashes alone, however many there are.
 
 ## 6. Leftovers
 
