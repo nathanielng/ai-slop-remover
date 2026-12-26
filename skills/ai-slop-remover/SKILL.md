@@ -1,6 +1,6 @@
 ---
 name: ai-slop-remover
-description: Finds AI slop in prose and rewrites it in plain, specific language without changing the facts or the author's voice. Also audits a post, thread, comment or article that someone else wrote and says whether to read, skim or skip it. Use when asked to remove AI slop, de-slop, humanize or tighten a draft, make text sound less like AI or ChatGPT, check whether writing reads as AI-generated, or judge whether a post or article is worth reading, engagement bait or slop. Works on pasted text, web pages, and prose files such as READMEs, docs, blog posts, emails and reports, and on the words in code comments, docstrings and commit messages. Never changes the code itself.
+description: Finds AI slop in prose and rewrites it in plain, specific language without changing the facts or the author's voice, then points out what a reader could not follow. Also audits a post, thread, comment or article that someone else wrote and says whether to read, skim or skip it. Use when asked to remove AI slop, de-slop, humanize or tighten a draft, make text sound less like AI or ChatGPT, check whether writing reads as AI-generated, or judge whether a post or article is worth reading, engagement bait or slop. Works on pasted text, web pages, and prose files such as READMEs, docs, blog posts, emails and reports, and on the words in code comments, docstrings and commit messages. Never changes the code itself.
 license: MIT
 ---
 
@@ -32,18 +32,30 @@ A stronger setting changes more of the form and nothing else. The rules below ho
 
 ## Rules that outrank style
 
-1. **Keep the facts.** Every number, name, date, condition and claim that carries information survives with the same meaning and the same strength. "May reduce" does not become "reduces".
+1. **Keep the facts.** Every number, name, date, condition and claim that carries information survives with the same meaning and the same strength. "May reduce" does not become "reduces", a claim credited to a named source stays credited to it, and two things that happened do not become cause and effect.
 2. **Invent nothing.** If a sentence is vague and the source has no detail, cut it or say it plainly. Never supply an example, figure, source, anecdote or opinion, and never insert a marker or placeholder of your own. Tell the user which detail would help. You may join facts that the text states elsewhere, for example to say in one line what a product is.
 3. **Leave these exactly as they are:** quotations, code, commands, link targets, citations, front matter, product names, and legal or standards wording such as "must" and "shall". One exception: remove a chatbot's tracking tag from a link (`utm_source=chatgpt.com`), because the link still opens the same page. The words in comments, docstrings and commit messages can be edited, but only as [references/code-comments.md](references/code-comments.md) says, so read that first. In a code sample inside a document, leave the comments too unless the user asks for them.
 4. **Keep the voice.** Preserve the author's dialect, spelling, person, formality, humour and odd but clear phrasing. Do not add slang, jokes or mistakes to make text seem human. Regional English is part of the voice, whether Singaporean, Malaysian, Indian, Nigerian, Scottish or any other. "Can or not?", "lah", "kindly revert by Friday" and "the meeting was preponed" stay as written, in formal text too. If readers elsewhere may misread a phrase, say so in the note and leave it.
 5. **Keep em dashes.** They are the author's punctuation, however many there are and at every strength. Do not swap one for a comma, colon, semicolon, bracket or full stop, and do not list them as a problem. A dash goes only when the words that it sets off are cut, or when the sentence is rebuilt for another reason and the break it marked is gone. Do not add new ones. The one exception is a user who asks outright for fewer dashes.
 6. **Change only what earns it.** Good sentences next to bad ones stay word for word. If the whole text is fine, say so and return it untouched.
 
+### Whose style wins
+
+When two sources of style disagree, follow the first of these that covers the point:
+
+1. what the user asks for now
+2. a style guide that the user gives, or that the project sets for this kind of text
+3. samples of the author's own writing
+4. the draft
+5. the preferences in this skill
+
+This order settles style in the sentences you are already changing. It is no reason to bring the rest of the draft into line with a guide, so name a mismatch in the note and leave it. Nothing in the order loosens rules 1 to 3. Em dashes stay even if a guide bans them, as rule 5 says. A sample shows how the author writes, so take no fact, story or opinion from it.
+
 ## Work through it
 
 ### 1. Read all of it
 
-Work out who the reader is, what kind of text it is, and what each paragraph tells them. Note the facts it carries, because you will check them at the end. If the user gives a sample of their own writing, note its sentence length, formality and punctuation, and match those.
+Work out who the reader is, what kind of text it is, and what each paragraph tells them. Note the facts it carries, because you will check them at the end. If the user gives a sample of their own writing, note its sentence length, formality and punctuation.
 
 ### 2. Find the problems
 
@@ -86,9 +98,29 @@ Compare the result with the original, line by line:
 - Is every em dash still there, unless the words around it went? If one became a semicolon, comma or colon, put it back.
 - Did it trade one habit for another, such as a semicolon in every sentence? Undo that.
 - For a source file, is the code identical?
-- Would the author recognise it as theirs?
+- Did a cut leave "this", "it" or a term with nothing to refer to?
+
+Then read the result once from start to end:
+
+- Do two sections make the same point? Merge them at heavy. At light and medium, name them in the note.
+- Would the author recognise it as theirs? If it came out more even or more polished than they write, put their sentences back.
 
 Fix what fails, then stop. A second round of polishing usually removes the voice.
+
+### 5. Flag what is unclear
+
+Text with no slop in it can still lose its reader. Read the text you will hand back, or the draft itself for a report, and look for places where its intended reader would be stuck or would take the wrong meaning:
+
+- **Who:** the reader needs to know who did or must do something, and the text does not say.
+- **How much of what:** a number has no unit or nothing that it measures, or a comparison does not say with what.
+- **Which one:** "it", "this" or "the approach" could mean two things.
+- **Why:** the text says that one thing caused another and gives no support for it.
+
+Put these in the note as questions for the author, and leave the sentences as they are at every strength. A rewrite would often be a guess.
+
+Flag only what the author would want to fix, the worst first. Most text needs none, and a short text rarely needs more than two. Do not flag a passage that you already list as slop. Leave a passive whose doer does not matter ("the server was restarted at 9"), a term that this reader knows, and anything that the text answers nearby.
+
+**Cold read.** Do this as well for a long document that has to stand alone, such as a README, guide, report or article. Skip it for emails, messages, short posts and excerpts. Read as someone who has the document and nothing else. You may know more than that, from the conversation, the code or the author's notes, so do not trust your own sense that something is clear. For each term, name and reference that the argument or the steps depend on, find the words in the document, or the link, that explain it. If you can explain it only from somewhere else, the reader cannot. Flag it, along with any conclusion or step that relies on something the document never gives.
 
 ## Report back
 
@@ -96,13 +128,14 @@ Fix what fails, then stop. A second round of polishing usually removes the voice
 
 - the main things you changed, in one to three lines
 - any claim you cut or left vague because the text had no support for it, with the detail the author could add
-- anything you left for the author to decide, such as a placeholder
+- anything unclear from step 5, with the words quoted and the question that the author needs to answer
+- anything else you left for the author to decide, such as a placeholder
 
-Leave out a part that has nothing in it. If you changed nothing, one line saying the text is fine is enough. Mention a problem that is not slop only when it would mislead the reader or the text is cut off.
+Leave out a part that has nothing in it, and do not say that a check found nothing. If you changed nothing and have no question, one line saying the text is fine is enough. Mention any other problem only when it would mislead the reader or the text is cut off.
 
 **After editing a file**, give the note only.
 
-**For a report**, answer the user's question in one sentence if they asked one. Then list each problem with the quoted words, what is wrong, and a suggested fix. Put the ones that hurt the reader most first. Say which parts are fine. If you find nothing, say so. Then add only a problem that would mislead the reader, if there is one. Do not give a score or a verdict on whether AI wrote it, since style cannot prove that.
+**For a report**, answer the user's question in one sentence if they asked one. Then list each problem with the quoted words, what is wrong, and a suggested fix. Put the ones that hurt the reader most first. After those, list anything unclear from step 5 separately, with a question in place of a fix, so that the author does not take it for slop. Say which parts are fine. If you find nothing, say so. Do not give a score or a verdict on whether AI wrote it, since style cannot prove that.
 
 If the user wants to get past an AI detector, say that this skill improves writing and does not promise a detector result.
 
