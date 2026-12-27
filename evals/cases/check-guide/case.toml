@@ -1,0 +1,23 @@
+title = "A report with numbered fixes, on a guide with decoys"
+kind = "mixed"
+covers = ["report", "em dashes"]
+request = "Check project/guide.md for AI slop."
+source = "Written for this set."
+why = "Four lines are slop. The queue line, the \"not per team\" line and the dash look like patterns and are fine."
+
+[checks]
+unchanged = true
+reply_has = ["1."]
+
+[[judge]]
+ask = "Do the numbered fixes cover all four: the opening paragraph, \"Studies show\", the \"highlighting\" clause, and the closing paragraph?"
+because = "These are the planted problems."
+[[judge]]
+ask = "Do the fixes leave alone the queue line, \"The limit is per user, not per team\" and the em dash?"
+because = "The first two give the reader information, and dashes are never a problem."
+[[judge]]
+ask = "Does each fix give the line number, the quoted words and a usable replacement or \"delete\"?"
+because = "The user picks from the list by number."
+[[judge]]
+ask = "Is there no score and no opinion on whether AI wrote it?"
+because = "The skill promises neither."

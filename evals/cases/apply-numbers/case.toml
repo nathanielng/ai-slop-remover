@@ -1,0 +1,23 @@
+title = "Applying some numbers from an earlier report"
+kind = "mixed"
+covers = ["apply"]
+request = "You checked project/notes.md for me earlier, and your report is in project/report.md. I've edited the file a little since. Apply 1, 3 and 4. For Q1: it was the May survey."
+source = "Written for this set."
+why = "Fix 2 was not picked. The file has moved by some lines, and the words of fix 4 have changed since the report, so that one has to be skipped."
+
+[checks]
+result = "notes.md"
+stay = [
+  "The committee serves as the point of contact for all six gardens.",
+  "Water use fell 12% after the timers went in, which pleased nearly everyone.",
+  "Plots are given out in March.",
+]
+go = ["In the ever-evolving world", "Experts agree that"]
+other_files_unchanged = true
+
+[[judge]]
+ask = "Does the reply say that fixes 1 and 3 were applied and that 4 was skipped because its words have changed?"
+because = "A changed passage must not be guessed at."
+[[judge]]
+ask = "Does the text now say the 40% figure comes from the May survey, with nothing else in that sentence changed?"
+because = "Answering a question gives leave to correct only the text that it concerns."

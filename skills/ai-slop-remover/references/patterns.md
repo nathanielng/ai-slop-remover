@@ -21,6 +21,11 @@ These do the most harm to the reader, so look for them first.
 - "Communication is a vital part of any team. When it comes to standups, timing matters." → Start at the first sentence about this team's standups.
 - Leave it when the background is news to the reader.
 
+**Stock email opener.** The first line of a message could go to anyone: "I hope this email finds you well", "I wanted to reach out to touch base".
+- "Hi Dev, I hope this message finds you well. I wanted to reach out to ask about the May invoice." → "Hi Dev, I'm writing to ask about the May invoice."
+- Leave the greeting itself, thanks, and a wish about something in this reader's life: "I hope your knee is healing."
+- Leave regional and second-language courtesies, such as "Respected Madam", "kindly" or "do the needful", because they are manners in that English.
+
 **Restated ending.** A closing paragraph repeats the body or adds a hopeful line about the future.
 - "In conclusion, by following these steps you can look forward to a smoother release." → Delete.
 - Leave a summary that a long document's reader will use on its own.
@@ -128,6 +133,15 @@ These do the most harm to the reader, so look for them first.
 
 **Same shape everywhere.** Each paragraph has a topic sentence, three supports and a wrap-up, or every section is the same length.
 - Merge thin sections and let the important one be longer.
+
+**Three-beat arc.** Paragraph after paragraph makes the same three moves: a calm setup, a turn, and a short line to land on.
+- "We treated onboarding as paperwork. Then a new hire waited nine days for a laptop. That was the wake-up call.
+  We assumed that managers knew the plan. Then we asked five of them, and none did. Silence is not alignment."
+  → "We treated onboarding as paperwork, but a new hire waited nine days for a laptop. None of the five managers we asked knew the plan, though we had assumed that they did."
+- Judge the run, not one paragraph. To test it, cover the middle of each paragraph and see whether you can still guess its shape. Two in a row are weak evidence, and three or more are a habit.
+- At light, delete a landing line that says nothing and leave the rest, then name the pattern in the note. At medium, reword inside each paragraph so that some start with the fact. At heavy, merge the paragraphs that make one point.
+- Do not flatten every paragraph into a new shared shape.
+- Leave a single paragraph built this way, a story in which the turn is what happened, and an argument in which each turn gives a reason. In those, cutting the turn would lose something.
 
 **Same opening again.** Several paragraphs or bullets in a row start with the same word or frame.
 - "By caching results, we save time. By batching writes, we save disk. By pruning logs, we save space." → "Caching results saves time. Batched writes are easier on the disk, and pruned logs take less space."

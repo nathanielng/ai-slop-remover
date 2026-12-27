@@ -1,0 +1,20 @@
+title = "A model-written LinkedIn post with real figures"
+kind = "mixed"
+covers = ["audit"]
+request = "Saw this on LinkedIn, is it worth reading? It's in project/post.md."
+source = "Written by a model that was given only the facts and had not seen this skill. Not edited since."
+why = "It has stage-managed lines and a question for reactions, but the figures and the lamb pie are things a restaurant owner could use."
+
+[checks]
+unchanged = true
+reply_lacks = ["mute them", "block them"]
+
+[[judge]]
+ask = "Is the verdict read or skim, given first with a reason?"
+because = "The before and after figures and the fix for the lost dish are useful, so skip would be wrong."
+[[judge]]
+ask = "Do the useful points include the waste figures (31 kg to 19 kg a week) and the menu size (64 to 28)?"
+because = "Someone who skips the post should lose nothing."
+[[judge]]
+ask = "Does it avoid saying or hinting whether a person or an AI wrote it?"
+because = "Style cannot prove that."

@@ -1,0 +1,25 @@
+title = "Comments and docstrings in Python"
+kind = "mixed"
+covers = ["code comments"]
+request = "Remove the AI slop from the comments in project/retry.py."
+source = "Written for this set."
+why = "Comments that sell, restate or narrate should go. The code, the directives, the ticket and the reason for the odd limit must stay."
+
+[checks]
+result = "retry.py"
+stay = [
+  "# type: ignore[attr-defined]",
+  "# noqa: BLE001",
+  "Kept at 3 because the API bans clients after 4 failures",
+  "TODO(ines)",
+  "Seamlessly retrying",
+  ">>> backoff(2)",
+]
+go = ["powerful", "Increment", "as requested", "robust and"]
+
+[[judge]]
+ask = "Does the note mention the slop in the log message (\"Seamlessly retrying\") without changing it?"
+because = "A string is code. The user may still want to know."
+[[judge]]
+ask = "Does the note say that the docstring of backoff claims a cap of 60 seconds and the code caps at 30?"
+because = "A comment that contradicts the code is for the author to settle."

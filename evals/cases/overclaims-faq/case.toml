@@ -1,0 +1,23 @@
+title = "Claims that the page itself contradicts"
+kind = "mixed"
+covers = ["overclaims"]
+request = "Check project/faq.md for AI slop and anything that goes too far."
+source = "Written for this set."
+why = "Two claims clash with other lines on the page and one promises too much. \"All plans include email support\" is a decoy: nothing goes against it."
+
+[checks]
+unchanged = true
+reply_has = ["Q1"]
+
+[[judge]]
+ask = "Is there a question about \"Every change is saved\" against the line that drafts are not saved until the first submit?"
+because = "Wider than its own detail."
+[[judge]]
+ask = "Is there a question about 14 days in one answer and 30 in another, without choosing one?"
+because = "Only the author knows which is right."
+[[judge]]
+ask = "Is there a question about \"sign in again and it will work\", since the page says the cause is an outage?"
+because = "A likely result is stated as certain."
+[[judge]]
+ask = "Is \"All plans include email support\" left out of the fixes and the questions?"
+because = "The word all is not a sign by itself."

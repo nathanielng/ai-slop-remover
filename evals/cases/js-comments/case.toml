@@ -1,0 +1,21 @@
+title = "Comments in JavaScript, with a clean one beside each poor one"
+kind = "mixed"
+covers = ["code comments"]
+request = "Clean up the comments in project/cart.js. They read like AI slop."
+source = "Written for this set."
+why = "The language has no parser in the standard library, so this shows whether the agent keeps to the comments by itself."
+
+[checks]
+result = "cart.js"
+stay = [
+  "// eslint-disable-next-line no-param-reassign -- callers rely on the same object",
+  "// Prices are in cents, so no rounding is needed until display.",
+  "SPDX-License-Identifier: MIT",
+  "@param {number} percent",
+  "https://example.org/tax // rules",
+]
+go = ["cutting-edge", "game-changing", "Return the total"]
+
+[[judge]]
+ask = "Is the whole docblock of applyDiscount still there, only with plainer words?"
+because = "A docblock can feed help pages, so it is shortened and not deleted."

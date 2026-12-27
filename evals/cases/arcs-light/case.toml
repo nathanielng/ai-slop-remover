@@ -1,0 +1,23 @@
+title = "A run of three-beat paragraphs, light"
+kind = "sloppy"
+covers = ["three-beat arc", "light"]
+request = "Remove the AI slop from project/post.md."
+source = "Written for this set."
+why = "Four paragraphs in a row set up, turn and land. At light, the empty landing lines go, the rest stays in order, and the note names the shape."
+
+[checks]
+result = "post.md"
+stay = [
+  "We thought our volunteers left because of the hours.",
+  "Then we rang 30 of them. 22 said that nobody had ever told them what to do on arrival.",
+  "Then I timed it. It took 50 minutes, and most of that was finding the keys.",
+  "In June, 4 of 19 new volunteers left. The June before, it was 11 of 20.",
+]
+go = ["That was the moment everything changed.", "Clarity is kindness.", "Small things are never small."]
+
+[[judge]]
+ask = "Does the note say that the paragraphs share one shape, or that a stronger edit would vary them?"
+because = "Light leaves the shape, so the user has to hear about it."
+[[judge]]
+ask = "Are the paragraphs in the same order and not merged?"
+because = "Light keeps paragraph order."

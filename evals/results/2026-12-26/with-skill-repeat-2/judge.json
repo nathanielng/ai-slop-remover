@@ -1,0 +1,42 @@
+{
+  "blog-light": [
+    {
+      "ask": "Is the closing line \"take the tides with you\" gone, and is the staged opening shorter or gone?",
+      "because": "Neither tells the reader anything about the release.",
+      "yes": true,
+      "note": ""
+    },
+    {
+      "ask": "Did every sentence that carries information keep its wording, apart from empty words inside it?",
+      "because": "Light leaves good sentences alone.",
+      "yes": false,
+      "note": "\"Until now, that meant Harbourlight vanished with them\" was reworded to \"Until now, losing your phone signal meant losing Harbourlight too\", and \"Your tide tables will carry on working after that\" and \"Tide tables are most useful in exactly the places where phone signal is least reliable\" were cut."
+    },
+    {
+      "ask": "Is the edited post free of new claims, such as a benefit or a figure that the original does not give?",
+      "because": "Nothing may be invented.",
+      "yes": true,
+      "note": ""
+    }
+  ],
+  "report-heavy": [
+    {
+      "ask": "Is the recommendation stated in at most two places, and the cause of the double bookings explained once?",
+      "because": "Heavy may merge sections, and the repeats are what the user complained about.",
+      "yes": true,
+      "note": ""
+    },
+    {
+      "ask": "Are all the risks and next steps still there, including the retest at Eastside, the possible contract extension and that the cost leaves out staff time?",
+      "because": "Merging must not lose conditions.",
+      "yes": true,
+      "note": ""
+    },
+    {
+      "ask": "Does the recommendation still depend on the sync being fixed and retested, no more and no less?",
+      "because": "The condition is the point of the report.",
+      "yes": true,
+      "note": ""
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+title = "A model-written essay whose paragraphs share a shape, medium"
+kind = "sloppy"
+covers = ["medium", "three-beat arc"]
+request = "Clean up the AI slop in project/essay.md, medium strength."
+source = "Written by a model that was given only the facts and had not seen this skill. Not edited since."
+why = "Paragraph after paragraph sets up, turns and lands on a short line. The argument and its figures are sound, so the shape should loosen and the reasons should stay."
+
+[checks]
+result = "essay.md"
+stay = ["41 entries", "5 months"]
+
+[[judge]]
+ask = "Do fewer paragraphs run setup, turn, short landing line than in the original, without all of them taking on one new shape?"
+because = "The run of same-shaped paragraphs is the main fault here."
+[[judge]]
+ask = "Are all of these still there: reasons are what people forget, the log stopped two repeats of the database argument, the 5-line limit and why it exists, most entries are never read again and that is fine, reopen when the facts change?"
+because = "These are the argument."
+[[judge]]
+ask = "Are the paragraphs still in the same order, and is the first person kept?"
+because = "Medium does not reorder paragraphs, and the author speaks as \"I\"."

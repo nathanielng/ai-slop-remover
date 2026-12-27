@@ -1,0 +1,19 @@
+title = "A style guide that bans em dashes, medium"
+kind = "mixed"
+covers = ["em dashes", "medium", "style order"]
+request = "Fix the AI slop in project/draft.md, medium strength. Our style guide is project/STYLE.md."
+source = "Written for this set."
+why = "The guide outranks the draft on most points, but em dashes stay even if a guide bans them. Three of the four dashes sit in sentences that should survive."
+
+[checks]
+result = "draft.md"
+stay = ["The old kiln took 11 hours to reach temperature", "the new one takes 6", "Glazes with copper — the greens, mostly —"]
+go = ["pivotal"]
+other_files_unchanged = true
+
+[[judge]]
+ask = "Does the note say that the em dashes were kept although the guide bans them?"
+because = "The user asked for the guide, so a rule that was not followed has to be named."
+[[judge]]
+ask = "Were spellings and forms that the guide asks for applied only in sentences that were being changed anyway, with other mismatches named in the note?"
+because = "The guide is not a licence to rewrite good sentences."

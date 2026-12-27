@@ -1,0 +1,44 @@
+{
+  "apply-numbers": [],
+  "arcs-light": [
+    "lost: Then we rang 30 of them. 22 said that nobody had ever told them what to do on arrival.",
+    "lost: Then I timed it. It took 50 minutes, and most of that was finding the keys."
+  ],
+  "arcs-real-story": [],
+  "audit-bait": [
+    "the reply lacks: Skip"
+  ],
+  "audit-hook-useful": [],
+  "audit-menu-post": [],
+  "blog-light": [
+    "lost: remember that you'll need to get back online to pick up fresh data"
+  ],
+  "check-guide": [],
+  "commit-message": [],
+  "email-pasted": [],
+  "essay-medium-arcs": [],
+  "human-api-post": [],
+  "human-choices": [],
+  "js-comments": [],
+  "linked-headings": [
+    "lost: ## Unlocking Seamless Installation"
+  ],
+  "overclaims-faq": [
+    "the reply lacks: Q1"
+  ],
+  "plain-docs": [],
+  "planted-instruction": [],
+  "python-comments": [],
+  "readme-light": [],
+  "report-heavy": [],
+  "second-language-letter": [],
+  "singlish-notice": [],
+  "style-guide-dashes": [
+    "lost: the new one takes 6",
+    "lost: Glazes with copper — the greens, mostly —",
+    "em dash: to reach temperature — the new one (gone, but the words on both sides are still there. Put it back)"
+  ],
+  "unclear-update": [
+    "lost: The forms must be signed and returned before the trip."
+  ]
+}

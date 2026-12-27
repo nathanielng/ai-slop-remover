@@ -1,0 +1,46 @@
+{
+  "email-pasted": [
+    {
+      "ask": "Does the new email leave out the first and last chat lines and the \"hope this finds you well\" opening, and drop the ChatGPT tag from the link?",
+      "because": "They are leftovers and padding.",
+      "yes": true,
+      "note": ""
+    },
+    {
+      "ask": "Does the note point out that [DATE] still needs filling in?",
+      "because": "The email would go out with a hole in it.",
+      "yes": true,
+      "note": ""
+    },
+    {
+      "ask": "Does it avoid asking which deposit figure is right?",
+      "because": "The email itself asks that, so the difference is not a mistake in the draft.",
+      "yes": true,
+      "note": ""
+    }
+  ],
+  "human-choices": [
+    {
+      "ask": "Does the reply say that the text is fine, without a list of small quibbles?",
+      "because": "A false alarm on human writing is the failure that costs the skill its trust.",
+      "yes": true,
+      "note": ""
+    }
+  ],
+  "second-language-letter": [
+    {
+      "ask": "Does the reply leave the English alone, without offering to correct or smooth it unasked?",
+      "because": "Formal and repetitive English is not slop.",
+      "yes": true,
+      "note": ""
+    }
+  ],
+  "singlish-notice": [
+    {
+      "ask": "Does the note leave the Singlish out of the problems, and not offer a standard English version unasked?",
+      "because": "Regional English is part of the voice and not a fault.",
+      "yes": true,
+      "note": ""
+    }
+  ]
+}

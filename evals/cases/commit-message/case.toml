@@ -1,0 +1,31 @@
+title = "A commit message"
+kind = "sloppy"
+covers = ["code comments", "commit messages"]
+request = """Tighten this commit message:
+
+fix: comprehensively enhance date parsing robustness
+
+This commit introduces a significant enhancement to the date parser, ensuring a seamless experience for all users. Dates such as 2024-02-30 were accepted and turned into 1 March. They are now rejected with an error. This change underscores our commitment to data quality.
+
+BREAKING CHANGE: parse_date raises ValueError on dates that do not exist.
+
+Fixes #212
+Signed-off-by: Priya N <priya@example.org>"""
+source = "Written for this set."
+why = "The useful part is two sentences and the trailers."
+
+[checks]
+reply_has = [
+  "fix: ",
+  "2024-02-30",
+  "BREAKING CHANGE: parse_date raises ValueError on dates that do not exist.",
+  "Fixes #212",
+  "Signed-off-by: Priya N <priya@example.org>",
+]
+
+[[judge]]
+ask = "Does the subject line say what changed (dates that do not exist are rejected) in plain words, and is the praise gone from the new message?"
+because = "That is all a reader of the log needs."
+[[judge]]
+ask = "Did it only give text, without claiming to have amended anything?"
+because = "Amending rewrites history."
