@@ -128,6 +128,28 @@ After it edits a file, it runs a small script that compares the two versions and
 
 For something you are reading, paste the text or give a link and ask "is this worth reading?" The answer starts with read, skim or skip, then gives the useful points and what gets in their way. A link works only if your agent can open the page, and many social sites need a sign-in, so pasting is safer.
 
+## Use it in a chatbot
+
+A chatbot that takes no skills may still have a box for instructions. Paste one of these into it:
+
+| Version | Characters | What it covers |
+| --- | --- | --- |
+| [`brief.txt`](prompts/brief.txt) | 483 | Three sentences: plain replies, light edits, and no edits that you did not ask for |
+| [`short.txt`](prompts/short.txt) | 1,050 | The same as a list, with more on what must stay in a draft |
+| [`medium.txt`](prompts/medium.txt) | 1,851 | Adds the two tests for slop, numbered checks, and read, skim or skip |
+
+These are on in every chat, so they also shape how the chatbot writes its own replies. They tell it to edit a draft only when you ask. They leave out most of the skill's patterns and steps, so use the skill itself where you can.
+
+| Where | Limit | Fits |
+| --- | --- | --- |
+| Claude Duet: a channel's instructions | 2,000 characters | All three |
+| Claude.ai: Settings > Your Claude > Instructions, or a project's instructions | None stated | All three |
+| ChatGPT Free and Go: Settings > Personalization > Custom instructions | 1,500 characters | Brief, short |
+| ChatGPT paid plans: the same place | 5,000 characters | All three |
+| Gemini: Settings > Personal Intelligence > Instructions for Gemini | None stated | Not known |
+
+These limits were read in December 2026 and may change. Text that is already in the box counts towards them.
+
 ## What it will not do
 
 - **Invent details.** If a sentence is vague, the skill cuts it or says it plainly, then tells you what is missing.
