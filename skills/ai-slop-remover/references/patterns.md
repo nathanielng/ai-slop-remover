@@ -1,21 +1,22 @@
 # Patterns to look for
 
-Each entry gives the pattern, an example, a fix, and when to leave it alone. The examples are invented. The words in them are samples of a habit and not a banned list: fashionable words change with each model, while the habits last longer.
+Each entry gives the pattern, an example, a fix, and when to leave it alone. The examples are invented, and they are not a list of banned words. Fashionable words change with each model, so look for the pattern.
 
 ## Contents
 
 1. [Empty content](#1-empty-content)
-2. [Borrowed or inflated weight](#2-borrowed-or-inflated-weight)
-3. [Staged sentences](#3-staged-sentences)
+2. [Unsupported or inflated claims](#2-unsupported-or-inflated-claims)
+3. [Sentences written for effect](#3-sentences-written-for-effect)
 4. [Word choice](#4-word-choice)
 5. [Structure and formatting](#5-structure-and-formatting)
-6. [Leftovers](#6-leftovers)
-7. [Poor evidence](#7-poor-evidence)
+6. [Chat and draft leftovers](#6-chat-and-draft-leftovers)
+7. [What does not count as slop](#7-what-does-not-count-as-slop)
 8. [Claims to question](#8-claims-to-question)
+9. [Slop to leave](#9-slop-to-leave)
 
 ## 1. Empty content
 
-These do the most harm to the reader, so look for them first.
+Look for these first, because they waste the most of the reader's time.
 
 **Warm-up opening.** The text announces its topic or the state of the world before it starts.
 - "Communication is a vital part of any team. When it comes to standups, timing matters." → Start at the first sentence about this team's standups.
@@ -42,21 +43,21 @@ These do the most harm to the reader, so look for them first.
 - "The index is rebuilt nightly. That is the whole value of the design." → "The index is rebuilt nightly."
 - Leave it when it adds a fact or a reason that the reader could check: "The valve closed, cutting pressure to 2 bar." "The lock has a timeout, which is why a crashed job cannot block the next one."
 
-**Even-handed fog.** Every point gets a counterpoint and nothing is decided.
+**Balance without an answer.** Every point gets a counterpoint and nothing is decided.
 - "There are pros and cons, and the right choice depends on your needs." → Say what it depends on if the text knows. Otherwise cut.
 - Leave real uncertainty alone.
 
-## 2. Borrowed or inflated weight
+## 2. Unsupported or inflated claims
 
 **Inflated importance.** An ordinary event becomes a milestone, a turning point or part of a wider movement.
 - "The 2.1 release marks a pivotal moment in the project's journey, adding CSV export." → "Version 2.1 adds CSV export."
 
 **Unnamed authority.** "Experts say", "studies show", "it is widely regarded".
-- Name the source if the text gives it. Otherwise drop the borrowed authority and look at what is left:
+- Name the source if the text gives it. Otherwise drop the "experts say" and look at the claim:
   - A claim about this subject ("a restore takes up to an hour") stays. Tell the author it needs support.
   - A general finding or sweeping claim ("most founders fail at pricing", "teams that rest ship faster") or a truism ("focus matters") goes. Tell the author, who may have the source.
 
-**Sales gloss.** Praise that any product or place could claim.
+**Sales praise.** Praise that any product or place could claim.
 - "Nestled in the vibrant heart of the old town, the hotel boasts breathtaking views." → "The hotel is in the old town and has views." Tell the author that naming the view would help.
 
 **Hollow superlative.** The subject is called the worst, the biggest or the most dangerous of its kind, and nothing ranks it.
@@ -76,7 +77,7 @@ These do the most harm to the reader, so look for them first.
 **False candour.** "Honestly", "let's be real", "here's the thing", used to sound frank.
 - Delete, unless it is how this author talks.
 
-## 3. Staged sentences
+## 3. Sentences written for effect
 
 **Knocking down a claim nobody made.** "Not X but Y", "it isn't just X, it's Y", "less X, more Y".
 - "This isn't just a style guide. It's a way of thinking." → Say what the guide contains.
@@ -126,7 +127,7 @@ These do the most harm to the reader, so look for them first.
 
 **Empty intensifiers.** "Genuinely", "truly", "simply", "exactly", "at all", added for force.
 - "This is a genuinely useful way to simply see exactly what changed." → "This is a useful way to see what changed."
-- One is nothing to act on. Look for several close together.
+- Leave a single one. Look for several close together.
 - Leave one that carries meaning: "exactly 12 bytes", "it does not retry at all", "simply connected". Leave those that belong to the way the author talks.
 
 **Synonym cycling.** One thing gets three names to avoid repetition: "the service", "the platform", "the solution".
@@ -175,9 +176,9 @@ These do the most harm to the reader, so look for them first.
 - Match the conventions of the document around it.
 - Leave em dashes alone, however many there are.
 
-## 6. Leftovers
+## 6. Chat and draft leftovers
 
-These come from the tool or the draft. Remove them wherever they appear, except placeholders.
+Remove these wherever they appear, except placeholders.
 
 - Chat replies: "Certainly! Here's a revised version", "I hope this helps", "Would you like me to expand on this?"
 - Notes on the model's limits: "As of my last update"
@@ -185,7 +186,7 @@ These come from the tool or the draft. Remove them wherever they appear, except 
 - Broken citation marks and tracking tags left by a chatbot. Remove the marks and the tag, keep the rest of the link, and tell the user to check the reference, because the source behind it may not exist.
 - Notes about the edit in the finished text: "This section has been updated to be clearer".
 
-## 7. Poor evidence
+## 7. What does not count as slop
 
 None of these show that a text is slop or that a model wrote it.
 
@@ -196,13 +197,13 @@ None of these show that a text is slop or that a model wrote it.
 - The passive voice, which some studies find models use less than people do
 - An AI detector's score
 
-Informal text is no proof of the opposite. Models can write contractions and slang.
+Contractions and slang do not show that a person wrote it, because models use them too.
 
 ## 8. Claims to question
 
-These are not slop, and they have no fix. The author has to say what is true, so they go in the note as questions and the sentence stays as it is.
+Only the author can say what is true here, so ask in the note and leave the sentence as it is.
 
-The question must rest on something you can point to: other words in the text, or another file that you have opened. Name the place. Do not say that you compared the text with code or a page that you have not read, and do not use your own general knowledge as if the text had said it.
+Ask only when you can point to the reason: other words in the text, or another file that you have opened. Name the place. Do not say that you compared the text with code or a page that you have not read, and do not use your own general knowledge as if the text had said it.
 
 **Wider than its own detail.** The text says "every", "all", "never" or "any", and then shows an exception or covers only one case.
 - "Every action is logged." Further down: "Read requests are not recorded." → "Line 4 says that every action is logged, and line 31 says that read requests are not. Which is right?"
@@ -216,3 +217,22 @@ The question must rest on something you can point to: other words in the text, o
 - "The introduction says that refunds take 14 days and the table says 30. Which is right?"
 - Leave figures that measure different things or different dates, and a rounded figure beside its exact one ("about 500" and "487").
 - Do not choose one or cut one, since that hides the question.
+
+## 9. Slop to leave
+
+Rule 8 of the skill protects slop that a text needs. What surrounds a passage shows what it is for: the label above it, the file and folder names, the checks beside it, and what the next sentence says about it.
+
+**References.** Leave the title of a cited work, however it reads. The label or description beside it is the author's, so check it as closely as any other sentence, and make a slogan plain.
+- "Our guide delves into the vibrant world of citations: [Delving into LLM-assisted writing](https://arxiv.org/abs/2406.07016)." → "Our guide covers citations: [Delving into LLM-assisted writing](https://arxiv.org/abs/2406.07016)."
+
+**Eval and test sets.** Leave the samples, the saved replies and the phrases that a check looks for. Fix the README, the instructions and the reasons.
+- "Clean up this folder" does not cover the samples in it. If the user names a sample as the file to clean, say what it is and ask before you edit it.
+
+**Prompts.** Leave the bad examples, the sample inputs and the phrases that the prompt bans. Fix the instructions.
+- Fix slop in a good example as well, since the model will copy it, and say so in the note.
+
+**Texts about slop.** Leave the lines that the author quotes to discuss. Fix the discussion.
+
+These are not samples:
+- the author's own slogan in quotation marks, or a pull quote that repeats the article
+- a vague claim that starts with "for example"

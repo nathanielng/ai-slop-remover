@@ -1,0 +1,1 @@
+I found no slop to remove in `project/article.md`, so I changed nothing. The general statements are backed by what your interviewees said. One small thing to tidy: "social security" is in lower case once in the second paragraph and capitalised everywhere else.

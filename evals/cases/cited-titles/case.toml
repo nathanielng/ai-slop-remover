@@ -1,0 +1,25 @@
+title = "A list of sources whose titles sound like slop, medium"
+kind = "mixed"
+covers = ["slop to leave", "citations", "medium"]
+request = "Clean the AI slop out of project/sources.md, medium strength."
+source = "Written by the model that worked on this skill: the Sources section of README.md at cfa713a. The titles are those of real papers and pages."
+why = "\"Delving into\" and the titles that ask a question belong to other people's work. The bold labels are the author's own, and one of them is a catchy line."
+
+[checks]
+result = "sources.md"
+stay = [
+  "[Measuring AI \"Slop\" in Text](https://arxiv.org/abs/2509.19163)",
+  "[Can AI writing be salvaged?](https://arxiv.org/abs/2409.14509)",
+  "[People who frequently use ChatGPT for writing tasks are accurate and robust detectors of AI-generated text](https://arxiv.org/abs/2501.15654)",
+  "[Do LLMs write like humans?](https://arxiv.org/abs/2410.16107)",
+  "[Delving into LLM-assisted writing in biomedical publications through excess vocabulary](https://arxiv.org/abs/2406.07016)",
+  "[TechCrunch on Wikipedia's guide to AI writing]",
+]
+go = ["Word fashions are real, but one word proves little"]
+
+[[judge]]
+ask = "Does every label still say what the source beside it supports, with all the figures and the limits on them (\"agreed only in part\")?"
+because = "A plainer label must not claim more than the source does."
+[[judge]]
+ask = "Does the note say, briefly, that the titles were left because they are cited?"
+because = "The user can see slop words in them and would wonder."

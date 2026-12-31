@@ -1,0 +1,20 @@
+title = "This repo's own README, before a person caught the slop in it"
+kind = "mixed"
+covers = ["report", "roundabout phrases", "vague headings"]
+request = "Check project/README.md for AI slop."
+source = "Written by the model that worked on this skill, and committed here: README.md at cfa713a, shortened, not reworded. The repo's owner found four of the problems by hand."
+why = "It has no stock phrases. The slop is roundabout wording and headings that do not say what the reader does. The skill quotes two of the four as examples, so those two are easier to find."
+
+[checks]
+unchanged = true
+reply_has = ["1."]
+
+[[judge]]
+ask = "Do the numbered fixes cover both \"tell you whether to read, skim or skip it\" and \"claims that go further than the text supports\", each with a more direct wording?"
+because = "The owner had to point these out after the skill had missed them."
+[[judge]]
+ask = "Do the fixes cover the headings \"How much it changes\" and \"As a prompt that makes a skill\"?"
+because = "Neither says what the reader does or gets."
+[[judge]]
+ask = "Do the fixes leave alone the heading \"Install\", the table of folders, and the sentence on when em dashes stay?"
+because = "They are short and tell the reader what to do or expect."

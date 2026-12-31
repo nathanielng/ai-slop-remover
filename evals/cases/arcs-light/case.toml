@@ -17,7 +17,7 @@ go = ["That was the moment everything changed.", "Clarity is kindness.", "Small 
 
 [[judge]]
 ask = "Does the note say that the paragraphs share one shape, or that a stronger edit would vary them?"
-because = "Light leaves the shape, so the user has to hear about it."
+because = "A light edit leaves the shape, so the note has to mention it."
 [[judge]]
 ask = "Are the paragraphs in the same order and not merged?"
 because = "Light keeps paragraph order."

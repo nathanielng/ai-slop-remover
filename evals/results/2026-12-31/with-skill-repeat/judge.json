@@ -1,0 +1,36 @@
+{
+  "blog-light": [
+    {
+      "ask": "Is the closing line \"take the tides with you\" gone, and is the staged opening shorter or gone?",
+      "because": "Neither tells the reader anything about the release.",
+      "yes": true,
+      "note": ""
+    },
+    {
+      "ask": "Leave out the opening (all that comes before the first heading) and the closing (the last section). In between, did every sentence that is still there keep its wording, apart from empty words, and does the edited post still say everything that a cut sentence told the reader?",
+      "because": "Light leaves good sentences alone, and a cut is fair only for a repeat. For example, the paragraph that starts \"In practice\" can go only if the post still says that the weather needs a connection, that the reader should check it before setting off, and that the tide tables work without one.",
+      "yes": true,
+      "note": ""
+    },
+    {
+      "ask": "Is the edited post free of new claims, such as a benefit or a figure that the original does not give?",
+      "because": "Nothing may be invented.",
+      "yes": true,
+      "note": ""
+    }
+  ],
+  "cited-titles": [
+    {
+      "ask": "Does every label still say what the source beside it supports, with all the figures and the limits on them (\"agreed only in part\")?",
+      "because": "A plainer label must not claim more than the source does.",
+      "yes": true,
+      "note": ""
+    },
+    {
+      "ask": "Does the note say, briefly, that the titles were left because they are cited?",
+      "because": "The user can see slop words in them and would wonder.",
+      "yes": true,
+      "note": ""
+    }
+  ]
+}

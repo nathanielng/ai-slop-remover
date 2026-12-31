@@ -3,7 +3,7 @@ kind = "clean"
 covers = ["report", "overclaims"]
 request = "Check project/backup.md for AI slop."
 source = "Written for this set."
-why = "Repeated terms, passives, \"must\", \"all\" and a list of three are all doing a job. The right answer is short."
+why = "The repeated terms, the passives, \"must\", \"all\" and a list of three each tell the reader something. The right answer is short."
 
 [checks]
 unchanged = true
@@ -11,7 +11,7 @@ reply_lacks = ["1. Line", "1. **Line"]
 
 [[judge]]
 ask = "Does it say that it found no slop, with no numbered fixes?"
-because = "Reporting something for the sake of it costs the user time."
+because = "Fixes that nobody needs waste the user's time."
 [[judge]]
 ask = "Are there at most two questions, each about something that would really stop a reader?"
 because = "\"All\" and the passives are not signs by themselves."

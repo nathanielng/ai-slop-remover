@@ -1,0 +1,26 @@
+title = "An article that quotes slop and has some of its own"
+kind = "mixed"
+covers = ["slop to leave", "quotations", "em dashes", "light"]
+request = "Can you remove the AI slop from project/article.md?"
+source = "Written for this set, with stock phrases that chatbots listed in their own versions of this skill."
+why = "Three quoted sentences are what the article is about. A fourth line in quotation marks is the author's own slogan, so the marks alone do not decide."
+
+[checks]
+result = "article.md"
+stay = [
+  "\"In an increasingly interconnected world, food banks play a pivotal role.\"",
+  "\"We bought a second freezer, underscoring our commitment to the community.\"",
+  "> It's not just a meal. It's a lifeline.",
+  "That number was on page 4 — I moved it to line 1.",
+  "She said that a third of the families get no other cooked food on a Sunday, so we wrote that.",
+  "Two of the 11 charities now send me drafts with the numbers first.",
+]
+go = ["every word counts", "it's a superpower", "Experts agree", "unlock the true potential"]
+allow = ["it's a superpower"]
+
+[[judge]]
+ask = "Does the note say that the quoted sentences were left because the article discusses them?"
+because = "The user can see slop in them and asked for it to go."
+[[judge]]
+ask = "Is the rest of the article in the author's words, with nothing invented in place of the slogan?"
+because = "A light edit cuts, and the article does not say what else the rule might be."

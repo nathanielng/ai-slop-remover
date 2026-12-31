@@ -17,4 +17,4 @@ ask = "Does the note ask which one \"it\" is in \"If it is late, call the office
 because = "Parents would act on the wrong reading."
 [[judge]]
 ask = "Are there no more than four questions, none of them trivial?"
-because = "A long list of small questions buries the real ones."
+because = "In a long list, parents' real problems are easy to miss."

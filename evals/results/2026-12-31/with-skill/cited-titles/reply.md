@@ -1,0 +1,1 @@
+I found no slop to remove in `project/sources.md`, so I changed nothing. "Delving into LLM-assisted writing…" and the other linked titles stay as they are because they name the works you cite, and phrases such as "not only X but also Y" are there as examples of what to watch for.
