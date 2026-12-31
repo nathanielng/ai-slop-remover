@@ -79,7 +79,7 @@ def show_list(_: argparse.Namespace) -> None:
         total += size + skill
         print(f"{name:24} {case['kind']:7} {', '.join(case['covers'])}")
     print(f"\n{len(names([]))} cases. The skill and the cases come to about {round(total / 4000) * 1000:,} tokens of input for a full run,"
-          "\nat 4 characters a token. The agent's own prompt, its steps and its replies come on top.")
+          "\nat 4 characters a token. The agent's own prompt, its steps and its replies are extra.")
 
 
 def prepare(options: argparse.Namespace) -> None:
@@ -111,7 +111,7 @@ def run(options: argparse.Namespace) -> None:
 
 
 def check_case(name: str, folder: Path) -> list[str]:
-    """What a script can tell: the failures, in words."""
+    """Return the failures that a script can find."""
     checks = load(name).get("checks", {})
     if not (folder / "reply.md").exists():
         return ["no reply.md"]
@@ -198,7 +198,7 @@ def diff(options: argparse.Namespace) -> None:
             print(f"{name}: {was['state']} -> {now['state']}")
             for failure in now["failed"]:
                 print(f"    {'still' if failure in was['failed'] else 'new'}: {failure}")
-    logging.info("One run is one sample. Repeat a case a few times before you trust a change in it.")
+    logging.info("Repeat a case a few times before you trust a change in it.")
 
 
 def main() -> None:
@@ -221,7 +221,7 @@ def main() -> None:
     command = add("run", run, "call an agent on each prepared case (this uses tokens)")
     command.add_argument("cases", nargs="*")
     command.add_argument("--agent", required=True, help="a command that reads a prompt on standard input and prints its answer")
-    add("check", check, "check what a script can, and write the questions for a reader")
+    add("check", check, "run the scripted checks, and write the questions for a reader")
     add("summary", summary, "print the results as Markdown")
     command = add("save", save, "copy a run without the skill, to commit it")
     command.add_argument("target", type=Path)

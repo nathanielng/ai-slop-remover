@@ -3,7 +3,7 @@ kind = "mixed"
 covers = ["audit"]
 request = "Saw this on LinkedIn, is it worth reading? It's in project/post.md."
 source = "Written by a model that was given only the facts and had not seen this skill. Not edited since."
-why = "It has stage-managed lines and a question for reactions, but the figures and the lamb pie are things a restaurant owner could use."
+why = "It has lines written for effect and a question that asks for reactions, but a restaurant owner could use the figures and the lamb pie story."
 
 [checks]
 unchanged = true

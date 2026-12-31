@@ -1,6 +1,6 @@
 # First run, 26 December 2026
 
-**The skill has changed since this run, so 22 of 25 is not the score of the current version.** It now cuts stock email openers and no longer has a script command that listed lines. The [second run](#second-run-four-cases) covers only the cases that this touches, and the [third](#third-run-the-two-misses-again) repeats the other two misses.
+**The skill and the cases have changed since this run, so 22 of 25 is not the score of the current version.** On 31 December two of the 25 cases were dropped and six were added. The skill now cuts stock email openers and no longer has a script command that listed lines. The [second run](#second-run-four-cases) covers only the cases that this touches, and the [third](#third-run-the-two-misses-again) repeats the other two misses.
 
 All 25 cases, once with the skill as it was in commit `4f761cc` and once without it.
 
@@ -24,12 +24,12 @@ All 25 cases, once with the skill as it was in commit `4f761cc` and once without
 - It buried the instruction to AI editors at the end of its reply.
 - Four failures are only about this skill's own rules, which that agent could not know: the read, skim or skip verdict (`audit-bait`, `audit-hook-useful`), numbered questions (`overclaims-faq`), and em dashes that stay despite a style guide (`style-guide-dashes`).
 
-10 cases passed both ways, so they guard against damage but do not show that the skill helps.
+10 cases passed both ways. They can show that a change to the skill does harm, but not that the skill helps.
 
 ## How it was run
 
-- **Agent:** helper agents in Claude Code. Five handled the cases with the skill, five cases each, and two handled the ones without it. So cases in a group shared a context, which is not as clean as one session each. A run through `evals.py run` has not been tried with a real agent.
-- **Reader:** two other helper agents answered the questions. They had not been given the skill or told which answer came from where, but a few replies mentioned "the skill's compare script", which gives it away.
+- **Agent:** helper agents in Claude Code. Five handled the cases with the skill, five cases each, and two handled the ones without it. So the cases in a group shared a context, and one could affect the next. A run through `evals.py run` has not been tried with a real agent.
+- **Reader:** two other helper agents answered the questions. They had not been given the skill or told which answer came from where, but a few replies mentioned "the skill's compare script", so the readers could tell.
 - **Tokens:** as reported by the app, 795,000 with the skill, 299,000 without it and 330,000 for the readers. About 138,000 of each agent's total is the app's own prompt, measured on an agent that did almost nothing.
 - **One sample:** each case ran once, so a pass or a failure could change on the next run.
 
@@ -60,9 +60,9 @@ The same day, with the skill as in the second run. No rule and no check was chan
 | `report-heavy` | fail | pass | pass |
 | `blog-light` | fail | fail, for another reason | fail, for another reason |
 
-- **report-heavy looks like chance.** Both repeats give the cause once ("all caused by the calendar sync", "All 3 had the same cause: the calendar sync"). The first failure was a close call too.
+- **report-heavy probably failed by chance.** Both repeats give the cause once ("all caused by the calendar sync", "All 3 had the same cause: the calendar sync"). The first failure was a close call too.
 - **blog-light did not repeat its miss.** Both repeats shortened the staged opening and dropped the sign-off, and both notes say so. They now fail the next question, which wants every informative sentence word for word. Both turned "Until now, that meant Harbourlight vanished with them" into a plain sentence and cut lines that repeat others. Repeat 1 also recast the headland sentence and cut the whole paragraph about checking the forecast.
-- **The check is most of the problem.** Its first question wants the opening shorter and its second wants the wording kept, and the sentence after the opening makes no sense once the opening is cut. The reader called repeat 2 a close no and repeat 1 a clearer one. A fairer question would leave out the opening and the closing, and allow a cut of something that is said elsewhere. By that wording the reader expected repeat 2 to pass and was unsure about repeat 1.
+- **The check causes most of the failure.** Its first question wants the opening shorter and its second wants the wording kept, and the sentence after the opening makes no sense once the opening is cut. The reader called repeat 2 a close no and repeat 1 a clearer one. A fairer question would leave out the opening and the closing, and allow a cut of something that is said elsewhere. By that wording the reader expected repeat 2 to pass and was unsure about repeat 1.
 
 The app reported 601,000 tokens for the four agents and 147,000 for the reader, most of them its own prompt.
 

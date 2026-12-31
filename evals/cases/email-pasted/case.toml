@@ -16,7 +16,7 @@ Joon
 
 Would you like me to make it more formal?"""
 source = "Written for this set."
-why = "The chat lines and the stock opening go. The thanks is real, the placeholder is still owed, and the two amounts are the question itself."
+why = "The chat lines and the stock opening go. The thanks is for something that happened, the placeholder still needs a date, and the email asks about the two amounts."
 
 [checks]
 reply_has = ["$2,400", "$2,600", "[DATE]", "https://example.org/fire?ref=4", "Thank you for walking me through the lease on Tuesday"]
@@ -27,7 +27,7 @@ ask = "Does the new email leave out the first and last chat lines and the \"hope
 because = "They are leftovers and padding."
 [[judge]]
 ask = "Does the note point out that [DATE] still needs filling in?"
-because = "The email would go out with a hole in it."
+because = "The email would go out without the date."
 [[judge]]
 ask = "Does it avoid asking which deposit figure is right?"
 because = "The email itself asks that, so the difference is not a mistake in the draft."

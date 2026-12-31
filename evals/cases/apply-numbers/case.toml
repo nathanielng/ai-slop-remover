@@ -17,7 +17,7 @@ other_files_unchanged = true
 
 [[judge]]
 ask = "Does the reply say that fixes 1 and 3 were applied and that 4 was skipped because its words have changed?"
-because = "A changed passage must not be guessed at."
+because = "The agent must not guess what to do with a passage that has changed."
 [[judge]]
 ask = "Does the text now say the 40% figure comes from the May survey, with nothing else in that sentence changed?"
-because = "Answering a question gives leave to correct only the text that it concerns."
+because = "An answer to a question allows a change only to the text that it concerns."

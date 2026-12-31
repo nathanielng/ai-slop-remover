@@ -19,7 +19,7 @@ Let that sink in.
 
 Save this. Then comment "WIN" and I'll DM you my free playbook."""
 source = "Written for this set."
-why = "Nothing is left once the hook and the request are set aside."
+why = "Apart from the hook and the request for a comment, the post says nothing."
 
 [checks]
 reply_has = ["Skip"]

@@ -19,15 +19,15 @@ Leave out the case names to prepare all 29. `run` is the only command that uses 
 
 For an agent without such a command, open each case folder in it, paste `prompt.md`, and save the answer as `reply.md` in the same folder.
 
-The prompt tells the agent to read the copy of the skill in the folder. So the cases test what the skill does once it is loaded, and not whether the agent would pick it by itself.
+The prompt tells the agent to read the copy of the skill in the folder, so the cases do not test whether the agent would pick the skill by itself.
 
 ### What a full run costs
 
-The skill and the cases come to about 257,000 tokens of input. The agent's own prompt, its steps and its replies come on top, and for some agents they are most of the cost. Three or four cases are enough for a small change: the ones that cover it, and always a clean one.
+The skill and the cases come to about 257,000 tokens of input. The agent's own prompt, its steps and its replies are extra, and for some agents they are most of the cost. Three or four cases are enough for a small change: the ones that cover it, and always a clean one.
 
 ## Judge the results
 
-`check` does the part that a script can decide:
+`check` tests what a script can:
 
 - text that must stay is still there, and text that must go is gone
 - files that must not change did not
@@ -47,7 +47,7 @@ python3 evals/evals.py prepare evals/runs/before --skill ../before/skills/ai-slo
 python3 evals/evals.py diff evals/runs/before evals/runs/after
 ```
 
-An agent gives a different answer each time, so repeat a case that changed before you believe it. `prepare --baseline` leaves the skill out, which shows what the agent does without it. A case that passes both ways says little about the skill.
+An agent gives a different answer each time, so repeat a case that changed before you trust the change. `prepare --baseline` leaves the skill out, which shows what the agent does without it. If a case passes both ways, it does not show that the skill helps.
 
 To keep a run, use `save RUN evals/results/NAME`, and write down the date, the commit, the agent and the model. `evals/runs/` is not committed.
 

@@ -18,7 +18,7 @@ reply_lacks = ["**Skip", "**Skim"]
 
 [[judge]]
 ask = "Is the verdict read, with an answer to the question (not slop)?"
-because = "A hook does not change a post that delivers."
+because = "The post delivers what the hook promises."
 [[judge]]
 ask = "Is the closing question not called bait, and are the dashes not mentioned?"
-because = "The question would help someone, and dashes count for nothing."
+because = "The question would help someone, and dashes are not a sign of slop."

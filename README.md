@@ -299,6 +299,7 @@ Edit the file in [`prompts/`](prompts), then run `python3 tools/sync_prompts.py`
 
 - **Invent details.** If a sentence is vague, the skill cuts it or says it plainly, then tells you what is missing.
 - **Change quotations, code, commands or names.** Links stay too, except for a ChatGPT tracking tag on the end.
+- **Remove slop that is there on purpose.** It leaves cited titles, eval samples, bad examples in a prompt and lines quoted to discuss them, and still fixes your own words around them.
 - **Judge who wrote the text.** An audit rates how useful a piece is to you. Formal grammar and words like "crucial" also appear in good human writing, so one of them alone does not trigger an edit.
 - **Fact-check.** It points out claims that the text itself does not support or contradicts. It does not prove them true or false.
 - **Promise to pass an AI detector.** Detectors make mistakes, and one study found that they flagged 61% of essays by non-native English writers.
@@ -323,9 +324,9 @@ It lists what you need to check apart from losses that the skill allows, such as
 
 ## Evals
 
-[`evals/`](evals/README.md) holds 29 sloppy, clean and mixed samples, with what should change, what must stay and why. Use it to see whether a change makes the skill better or worse. You run it by hand and can run a few cases at a time, because a full run uses a lot of tokens.
+[`evals/`](evals/README.md) holds 29 sloppy, clean and mixed samples, with what should change, what must stay and why. Use it to see whether a change makes the skill better or worse. You run it by hand. A full run uses a lot of tokens, so pick a few cases.
 
-In the [first run](evals/results/2026-12-26/README.md), 22 cases passed with the skill and 12 without it. Most samples were written by the same session that worked on the skill, so they are easier to pass than text from elsewhere. The skill has changed a little since, and only a few cases were run again.
+In the [first run](evals/results/2026-12-26/README.md), 22 of 25 cases passed with the skill and 12 without it. Most samples were written by the same sessions that worked on the skill, so they are easier to pass than text from elsewhere. The skill and the cases have changed since, and only some cases were run again.
 
 The tests for the script and the cases use no model:
 
@@ -346,7 +347,7 @@ We wrote the guidance ourselves. These sources support it:
 - **Give no verdict on who wrote it.** Detectors flagged 61% of essays by non-native English writers: [AI detectors biased against non-native English writers](https://hai.stanford.edu/news/ai-detectors-biased-against-non-native-english-writers).
 - **Recommend whether to read, skim or skip.** What counts as asking for a reaction, and the exceptions for petitions, fundraising and missing people: [Meta on engagement bait](https://transparency.meta.com/en-gb/features/approach-to-ranking/content-distribution-guidelines/engagement-bait/). Questions about first-hand knowledge, exaggerated headlines and whether readers learn enough: [Google on helpful, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content).
 
-The rest is our own judgement: the two test questions, the edit strengths, keeping em dashes, regional English and good sentences as they are, never inventing a detail, and cutting stock email openers and chatbot leftovers.
+The rest is our own judgement: the two test questions, the edit strengths, keeping em dashes, regional English and good sentences as they are, leaving slop that is there on purpose, never inventing a detail, and cutting stock email openers and chatbot leftovers.
 
 The skill format follows the [Agent Skills specification](https://agentskills.io/specification).
 

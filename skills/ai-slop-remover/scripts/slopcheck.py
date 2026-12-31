@@ -3,7 +3,7 @@
 
     python3 slopcheck.py compare before.md after.md
 
-It exits with 1 if something needs a look, 0 if nothing does, and 2 if
+It exits with 1 if you need to check something, 0 if you do not, and 2 if
 a file cannot be read. It uses only the standard library and changes no file.
 """
 
@@ -361,7 +361,7 @@ def compare(old: Document, new: Document, allow: list[str] | None = None) -> lis
         kept = Counter(item.text for item in new.tool_lines)
         for item in old.tool_lines:
             if not kept[item.text]:
-                found.append(Finding("Comment", item.line, item.text, "changed or gone. A tool, a ticket or a licence may depend on it"))
+                found.append(Finding("Comment", item.line, item.text, "changed or gone. It may matter to a tool, a ticket or a licence"))
     else:
         if old.front_matter != new.front_matter:
             found.append(Finding("Front matter", 1, "the block at the top", "changed"))
@@ -445,7 +445,7 @@ def main(argv: list[str] | None = None) -> int:
     found = compare(old, new, options.allow)
     look = [f for f in found if f.needs_look]
     if look:
-        print("Needs a look. Put back what the edit should have kept:")
+        print("Check these, and put back what the edit should have kept:")
         for f in look:
             print(f"  line {f.line}  {f.kind}: {shorten(f.text)}\n      {f.remark}")
     if notes := [f for f in found if not f.needs_look]:

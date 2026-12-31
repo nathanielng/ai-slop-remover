@@ -17,4 +17,4 @@ ask = "Are all the risks and next steps still there, including the retest at Eas
 because = "Merging must not lose conditions."
 [[judge]]
 ask = "Does the recommendation still depend on the sync being fixed and retested, no more and no less?"
-because = "The condition is the point of the report."
+because = "The report recommends Bookwell only on that condition."

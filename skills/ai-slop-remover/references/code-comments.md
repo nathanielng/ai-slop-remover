@@ -1,6 +1,6 @@
 # Comments, docstrings and commit messages
 
-The words are in scope and the code is not. The program must be the same after the edit as before it.
+Edit the words and never the code. The program must work exactly as it did before.
 
 ## Leave these alone
 
@@ -27,7 +27,7 @@ The patterns in [patterns.md](patterns.md) apply, and three more are common here
 - `# Updated to use the new helper as requested` → Delete it. The history belongs in the commit.
 - Leave it when it explains why the code must stay this way: `# Kept at 3 because the API bans clients after 4 failures`.
 
-**Selling the function.** A docstring praises what it describes.
+**Praising the function.** A docstring praises what it describes.
 - "A powerful and flexible helper that seamlessly parses dates." → "Parse dates."
 
 A short, plain comment is fine. Do not add comments, and do not explain the code from your own reading of it. If a comment contradicts the code, or describes something that the code does not do, leave that claim as it is and say so in the note. Empty words around the claim can still go.
