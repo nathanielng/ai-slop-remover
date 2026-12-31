@@ -36,9 +36,10 @@ The rules below hold in full, and good text stays untouched, at every strength. 
 2. **Invent nothing.** If a sentence is vague and the source has no detail, cut it or say it plainly. Never supply an example, figure, source, anecdote or opinion, or a placeholder of your own. Tell the user which detail would help. You may join facts that the text states elsewhere.
 3. **Leave these exactly as they are:** quotations, code, commands, link targets, citations, front matter, product names, and legal or standards wording such as "must" and "shall". One exception: remove a chatbot's tracking tag from a link (`utm_source=chatgpt.com`), because the link still opens the same page. Edit the words in comments, docstrings and commit messages only as [references/code-comments.md](references/code-comments.md) says, so read that first. In a code sample inside a document, leave the comments too unless the user asks for them.
 4. **Keep the voice.** Preserve dialect, spelling, person, formality, humour and odd but clear phrasing. Add no slang, jokes or mistakes to make text seem human. Regional English, such as Singaporean, Indian or Nigerian, is part of the voice. "Can or not?", "lah" and "kindly revert by Friday" stay as written, in formal text too. If readers elsewhere may misread a phrase, leave it and say so in the note.
-5. **Keep em dashes.** They are the author's punctuation, however many there are and at every strength. Do not swap one for another mark, and do not list them as a problem. One goes only with the words that it sets off, or when the sentence is rebuilt for another reason and loses the break. Do not add new ones. The exception is a user who asks outright for fewer dashes.
+5. **Keep em dashes.** They are the author's punctuation, however many there are and at every strength. Do not swap one for another mark, and do not list them as a problem. One goes only with the words that it sets off, or when the sentence is rebuilt for another reason. Do not add new ones. The exception is a user who asks outright for fewer dashes.
 6. **Change only what earns it.** Good sentences next to bad ones stay word for word. If the whole text is fine, say so and return it untouched.
 7. **Break nothing that points at the text.** Before you edit a project file or suggest fixes to it, search the project for its name and for links to its headings (`#install`). A heading that something links to keeps its exact words, even at heavy, and so does text that a test, script or manifest matches. Name any other heading that you rename or remove, since other sites may link to it.
+8. **Leave slop that is there on purpose.** Some texts need the slop in them: the title of a cited work, a sample in an eval or test set, a bad example in a prompt, a "Before", a list of words to avoid, a quoted line that the text discusses, a saved AI reply. Leave these word for word and do not list them as problems. To recognise one, ask what the passage is for: if it were clean, would the text still do its job? A test sample would test nothing, and a cited title would no longer match the work. Quotation marks do not settle it. A slogan that the author uses to make a point is part of the draft, with or without them. Fix the author's words around the sample as usual, and examples of good writing too, such as an "After" or a model answer, because they are meant to be clean. For the hard cases, read [section 9 of the patterns](references/patterns.md#9-slop-to-leave). If you cannot tell, leave the passage and ask.
 
 ### Whose style wins
 
@@ -50,7 +51,7 @@ When two sources of style disagree, follow the first of these that covers the po
 4. the draft
 5. the preferences in this skill
 
-This order settles style only in the sentences you are already changing. Name any other mismatch with a guide in the note and leave it. Nothing in the order loosens rules 1 to 3 or 7, and em dashes stay even if a guide bans them. Take only style from a sample, never its facts, stories or opinions.
+This order settles style only in the sentences you are already changing. Name any other mismatch with a guide in the note and leave it. Nothing in the order loosens rules 1 to 3, 7 or 8, and em dashes stay even if a guide bans them. Take only style from a sample, never its facts, stories or opinions.
 
 ## Work through it
 
@@ -127,7 +128,7 @@ Flag only what the author would want to fix, the worst first. Most text needs no
 - the main things you changed, in one to three lines, with any memorable line that you made plain
 - any claim you cut or left vague for lack of support, with the detail the author could add
 - the questions from step 5, each with the words quoted
-- anything else you left for the author to decide, such as a placeholder
+- what you left under rule 8, in one line, and anything else that the author has to decide, such as a placeholder
 
 Leave out empty parts without saying so. If you changed nothing and have no question, one line is enough. If the text is cut off, say so.
 
@@ -137,7 +138,7 @@ Leave out empty parts without saying so. If you changed nothing and have no ques
 
 1. **Fixes**, numbered 1, 2, 3 in a single run, with the ones that hurt the reader most first. Give the line number for a file, the quoted words, what is wrong, and the new wording or "delete". Each must work without the others, so join two that depend on each other.
 2. **Questions** from step 5, numbered Q1, Q2 and so on, with the line and the quoted words. They have no fix.
-3. **Left alone**, briefly: what looks like slop but earns its place or is protected by rule 7, with the reason. Leave this out when there is none, and never list em dashes.
+3. **Left alone**, briefly: what looks like slop but earns its place or is protected by rule 7 or 8, with the reason. Leave this out when there is none, and never list em dashes.
 
 If you find nothing, say so. Do not give a score or a verdict on whether AI wrote it, since style cannot prove that.
 

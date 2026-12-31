@@ -76,7 +76,7 @@ The examples are invented, and the wording changes with fashion. Each entry says
 **Echo comment.** A reply praises or repeats the post and adds nothing. "Spot on! Consistency really is key."
 - Leave ordinary thanks and congratulations between people. They are manners.
 
-The patterns in [patterns.md](patterns.md) apply here too, above all the unnamed authority, the warm-up opening and the vague benefit. Its list of [poor evidence](patterns.md#7-poor-evidence) also applies, so a dash or simple English counts for nothing.
+The patterns in [patterns.md](patterns.md) apply here too, above all the unnamed authority, the warm-up opening and the vague benefit. Its list of [poor evidence](patterns.md#7-poor-evidence) also applies, so a dash or simple English counts for nothing. Slop that the piece quotes in order to discuss it is not a signal either.
 
 ## 5. What to give back
 

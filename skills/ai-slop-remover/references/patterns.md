@@ -12,6 +12,7 @@ Each entry gives the pattern, an example, a fix, and when to leave it alone. The
 6. [Leftovers](#6-leftovers)
 7. [Poor evidence](#7-poor-evidence)
 8. [Claims to question](#8-claims-to-question)
+9. [Slop to leave](#9-slop-to-leave)
 
 ## 1. Empty content
 
@@ -216,3 +217,22 @@ The question must rest on something you can point to: other words in the text, o
 - "The introduction says that refunds take 14 days and the table says 30. Which is right?"
 - Leave figures that measure different things or different dates, and a rounded figure beside its exact one ("about 500" and "487").
 - Do not choose one or cut one, since that hides the question.
+
+## 9. Slop to leave
+
+Rule 8 of the skill protects slop that a text needs. What surrounds a passage shows what it is for: the label above it, the file and folder names, the checks beside it, and what the next sentence says about it.
+
+**References.** Leave the title of a cited work, however it reads. Fix the label or description that the author wrote beside it.
+- "Our guide delves into the vibrant world of citations: [Delving into LLM-assisted writing](https://arxiv.org/abs/2406.07016)." → "Our guide covers citations: [Delving into LLM-assisted writing](https://arxiv.org/abs/2406.07016)."
+
+**Eval and test sets.** Leave the samples, the saved replies and the phrases that a check looks for. Fix the README, the instructions and the reasons.
+- "Clean up this folder" does not cover the samples in it. If the user names a sample as the file to clean, say what it is and ask before you edit it.
+
+**Prompts.** Leave the bad examples, the sample inputs and the phrases that the prompt bans. Fix the instructions.
+- Fix slop in a good example as well, since the model will copy it, and say so in the note.
+
+**Texts about slop.** Leave the lines that the author quotes to discuss. Fix the discussion.
+
+These are not samples:
+- the author's own slogan in quotation marks, or a pull quote that repeats the article
+- a vague claim that starts with "for example"

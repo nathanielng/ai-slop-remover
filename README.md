@@ -222,7 +222,7 @@ Limits as of December 2026. Text that is already in the box counts towards them.
 Send this as a message. It makes a smaller version of this skill.
 
 <details>
-<summary><strong>The prompt</strong> (<!-- count:create-skill -->4,164<!-- /count --> characters)</summary>
+<summary><strong>The prompt</strong> (<!-- count:create-skill -->4,339<!-- /count --> characters)</summary>
 
 <!-- prompt:create-skill -->
 
@@ -269,7 +269,7 @@ Not slop by themselves: one fashionable word, a real list of three, the passive 
 Rules that come before style:
 1. Keep every fact, number, name and condition, and how certain each claim is. "May reduce" does not become "reduces".
 2. Invent nothing. If a vague sentence has no detail behind it, cut it or say it plainly, and tell me what detail would help.
-3. Leave quotations, code, commands, link addresses (apart from that tag), citations, product names, legal wording and placeholders such as [DATE] exactly as they are. Point out placeholders that still need filling in.
+3. Leave quotations, code, commands, link addresses (apart from that tag), citations, product names, legal wording and placeholders such as [DATE] exactly as they are. Point out placeholders that still need filling in. Leave slop that is there on purpose too, such as a cited title, a test sample, a bad example in a prompt or a line quoted to discuss it, but fix the author's words around it.
 4. Keep the author's voice, spelling and regional English, such as Singlish or "kindly revert".
 5. Keep em dashes, however many there are, unless I ask for fewer. Do not add new ones or swap them for other marks.
 6. Keep good sentences word for word. Keep paragraph order, headings and lists unless I ask for a heavier edit. If the draft is fine, say so and leave it unchanged.
