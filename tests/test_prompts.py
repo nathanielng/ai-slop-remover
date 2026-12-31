@@ -26,6 +26,14 @@ class Prompts(unittest.TestCase):
         self.assertEqual({k: html.unescape(v) for k, v in blocks.items()}, sync.prompts())
         self.assertEqual(sorted(re.findall(r'data-copy="([\w-]+)"', page)), sorted(sync.prompts()))
 
+    def test_each_length_shows_its_own_prompt(self):
+        page = (ROOT / sync.PAGE).read_text(encoding="utf-8")
+        lengths = re.findall(r'name="length" value="([\w-]+)"', page)
+        self.assertEqual(lengths, ["brief", "short", "medium"])
+        for name in lengths:
+            with self.subTest(name):
+                self.assertRegex(page, rf'data-length="{name}"[^>]*>(?:<p>[^<]*</p>)?<button[^>]*data-copy="{name}">')
+
     def test_prompts_fit_their_boxes(self):
         limits = {"brief": 1500, "short": 1500, "medium": 2000}
         for name, limit in limits.items():
