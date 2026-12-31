@@ -79,10 +79,10 @@ Points 1 to 4 apply at light, within the sentences you are already changing. Poi
 1. Delete what the reader would not miss, openings and endings included.
 2. Put the point first. State it directly, without setting up a wrong idea to knock down.
 3. Replace a general claim or a catchy line with the specific fact under it, where the text has one. A plainer paraphrase gains nothing. Keep a line that is itself the explanation.
-4. Use ordinary verbs. "Serves as" is usually "is".
+4. Say it directly: "serves as" is usually "is". A heading says what the reader does or gets.
 5. Turn lists and headings back into sentences where the bullets are fragments of one thought. Keep lists that the reader will scan or follow in order.
 6. If a cut breaks the thread, carry the reader across with a plain sentence or clause, using only what the passage said.
-7. Let sentence length follow the content. Do not chop everything short or drop verbs and small words to save space.
+7. Let sentence length follow the content, and keep verbs and small words.
 
 Do not pad a short result back to length. If very little is left, say so.
 

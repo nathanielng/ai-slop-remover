@@ -77,8 +77,8 @@ A rewrite is light unless you add "medium" or "heavy" to your request.
 
 | Strength | What changes |
 | --- | --- |
-| Light (default) | It cuts empty sentences, claims credited to nobody, flattery, chat leftovers and repetition. The other sentences and the layout stay. |
-| Medium | It also reworks passages with several weak signs, such as fashionable words and lists of three, along with uneven rhythm, repeated openings, bullets that split one thought, and runs of paragraphs that each make a calm setup, a turn and a short closing line. |
+| Light (default) | It cuts empty sentences, claims credited to nobody, flattery, chat leftovers and repetition. The other sentences and the layout stay. It suggests rewordings for roundabout phrases and vague headings. |
+| Medium | It also reworks passages with several weak signs, such as fashionable words and lists of three, along with roundabout phrases, vague headings, uneven rhythm, repeated openings, bullets that split one thought, and runs of paragraphs that each make a calm setup, a turn and a short closing line. |
 | Heavy | It can also merge, split and reorder paragraphs and sections. |
 
 At every strength, it keeps the facts, em dashes and regional English, such as "can or not?" and "kindly revert by Friday", and invents nothing. A check or an audit never lists em dashes as a problem.
