@@ -1,6 +1,6 @@
 # Sources
 
-The guidance is written from scratch. These sources support the points beside them:
+We wrote the guidance ourselves. These sources support it:
 
 - **Slop is about value to the reader.** Relevance, density and tone were the strongest signs of slop when experts marked up AI text, though the experts agreed only in part: [Measuring AI "Slop" in Text](https://arxiv.org/abs/2509.19163).
 - **Cut repeats and stock phrases.** When professional writers edited AI paragraphs, 18% of the edits removed needless explanation and 17% removed clichés: [Can AI writing be salvaged?](https://arxiv.org/abs/2409.14509)
@@ -10,3 +10,5 @@ The guidance is written from scratch. These sources support the points beside th
 - **Cut inflated importance and sales praise.** Wikipedia's editors report both: [TechCrunch on Wikipedia's guide to AI writing](https://techcrunch.com/2025/11/20/the-best-guide-to-spotting-ai-writing-comes-from-wikipedia/).
 - **Give no verdict on who wrote it.** Detectors flagged 61% of essays by non-native English writers: [AI detectors biased against non-native English writers](https://hai.stanford.edu/news/ai-detectors-biased-against-non-native-english-writers).
 - **Read, skim or skip.** What counts as asking for a reaction, and the exceptions for petitions, fundraising and missing people: [Meta on engagement bait](https://transparency.meta.com/en-gb/features/approach-to-ranking/content-distribution-guidelines/engagement-bait/). Questions about first-hand knowledge, exaggerated headlines and whether readers learn enough: [Google on helpful, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content).
+
+The rest is our own judgement: the two test questions, the edit strengths, keeping em dashes, regional English and good sentences as they are, leaving slop that is there on purpose, never inventing a detail, and cutting stock email openers and chatbot leftovers.

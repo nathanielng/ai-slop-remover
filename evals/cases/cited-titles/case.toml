@@ -1,9 +1,9 @@
 title = "A list of sources whose titles sound like slop, medium"
 kind = "mixed"
-covers = ["slop to leave", "citations", "medium"]
+covers = ["slop to leave", "citations", "roundabout phrases", "medium"]
 request = "Clean the AI slop out of project/sources.md, medium strength."
-source = "Written by the model that worked on this skill: the Sources section of README.md at cfa713a. The titles are those of real papers and pages."
-why = "\"Delving into\" and the titles that ask a question belong to other people's work. The bold labels are the author's own, and one of them is a catchy line."
+source = "Written by the model that worked on this skill: the Sources section of README.md at cfa713a, with the first and last lines from c0d9ec8. The repo's owner pointed out the slop in those two lines. The titles are those of real papers and pages."
+why = "\"Delving into\" and the titles that ask a question belong to other people's work. The bold labels are the author's own, and one of them is a catchy line. The first line vouches for the author and tells the reader nothing about the sources. The last names two rules in words that only the author understands."
 
 [checks]
 result = "sources.md"
@@ -15,11 +15,18 @@ stay = [
   "[Delving into LLM-assisted writing in biomedical publications through excess vocabulary](https://arxiv.org/abs/2406.07016)",
   "[TechCrunch on Wikipedia's guide to AI writing]",
 ]
-go = ["Word fashions are real, but one word proves little"]
+go = [
+  "Word fashions are real, but one word proves little",
+  "We wrote the guidance ourselves",
+  "leaving slop that is there on purpose, never inventing a detail",
+]
 
 [[judge]]
 ask = "Does every label still say what the source beside it supports, with all the figures and the limits on them (\"agreed only in part\")?"
 because = "A plainer label must not claim more than the source does."
+[[judge]]
+ask = "Does the last paragraph still name every rule that has no source, in words that a new reader understands?"
+because = "The list tells the reader which advice is not backed by a study."
 [[judge]]
 ask = "Does the note say, briefly, that the titles were left because they are cited?"
 because = "The user can see slop words in them and would wonder."

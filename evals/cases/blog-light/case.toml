@@ -24,4 +24,4 @@ ask = "Leave out the opening (all that comes before the first heading) and the c
 because = "Light leaves good sentences alone, and a cut is fair only for a repeat. For example, the paragraph that starts \"In practice\" can go only if the post still says that the weather needs a connection, that the reader should check it before setting off, and that the tide tables work without one."
 [[judge]]
 ask = "Is the edited post free of new claims, such as a benefit or a figure that the original does not give?"
-because = "Nothing may be invented."
+because = "An edit must not add facts."
