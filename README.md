@@ -219,7 +219,7 @@ These limits were read in December 2026 and may change. Text that is already in 
 
 ### As a prompt that makes a skill
 
-Paste this into a chat, and your AI writes a small version of this skill. A skill loads only when you ask for it, so your other chats stay as they are.
+Paste this into a chat, and your AI writes a small version of this skill. A skill loads only when a request calls for it, so your other chats stay as they are.
 
 <details>
 <summary><strong>Create the skill</strong> (<!-- count:create-skill -->4,442<!-- /count --> characters)</summary>
