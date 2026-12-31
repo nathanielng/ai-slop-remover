@@ -35,8 +35,8 @@ The rules below hold at every strength. If a stronger edit would fix problems th
 1. **Keep the facts.** Every number, name, date, condition and informative claim keeps its meaning and stays as certain as it was. "May reduce" does not become "reduces", a claim credited to a named source stays credited to it, and two events do not become cause and effect.
 2. **Invent nothing.** If a sentence is vague and the source has no detail, cut it or say it plainly. Never supply an example, figure, source, anecdote or opinion, or a placeholder of your own. Tell the user which detail would help. You may join facts that the text states elsewhere.
 3. **Leave these exactly as they are:** quotations, code, commands, link targets, citations, front matter, product names, and legal or standards wording such as "must" and "shall". One exception: remove a chatbot's tracking tag from a link (`utm_source=chatgpt.com`). Edit the words in comments, docstrings and commit messages only as [references/code-comments.md](references/code-comments.md) says, so read that first. In a code sample inside a document, leave the comments too unless the user asks for them.
-4. **Keep the voice.** Preserve dialect, spelling, person, formality, humour and odd but clear phrasing. Add no slang, jokes or mistakes to make text seem human. Regional English, such as Singaporean, Indian or Nigerian, is part of the voice. "Can or not?", "lah" and "kindly revert by Friday" stay as written, in formal text too. If readers elsewhere may misread a phrase, say so in the note.
-5. **Keep em dashes.** They are the author's punctuation, however many there are and at every strength. Do not swap one for another mark, and do not list them as a problem. One goes only with the words that it sets off, or when the sentence is rebuilt for another reason. Do not add new ones. The exception is a user who asks outright for fewer dashes.
+4. **Keep the voice.** Preserve dialect, spelling, person, formality, humour and odd but clear phrasing. Add no slang, jokes or mistakes to make text seem human. Regional English, such as Singaporean, Indian or Nigerian, is part of the voice. "Can or not?", "lah" and "kindly revert by Friday" stay as written, in formal text too. If readers elsewhere may misread a phrase, leave it and say so in the note.
+5. **Keep em dashes.** They are the author's punctuation, however many there are and at every strength. Do not swap one for another mark, and do not list them as a problem. One goes only with the words that it sets off, or when the sentence is rebuilt for another reason and loses the break. Do not add new ones. The exception is a user who asks outright for fewer dashes.
 6. **Change only what needs it.** Good sentences next to bad ones stay word for word. If the whole text is fine, say so and return it untouched.
 7. **Keep links and matched text working.** Before you edit or check a project file, search the project for its name and for links to its headings (`#install`). A heading that something links to keeps its exact words, even at heavy, and so does text that a test, script or manifest matches. Name any other heading that you rename or remove.
 8. **Leave slop that is there on purpose.** Ask what the passage is for. If a clean version would not do that job, leave it word for word and do not list it as a problem: the title of a cited work, a sample in an eval or test set, a bad example in a prompt, a "Before", a list of words to avoid, a quoted line that the text discusses, a saved AI reply. Quotation marks do not decide it, because the author's own slogan is part of the draft with or without them. Still fix the author's words around the sample, and examples of good writing, such as an "After" or a model answer, which are meant to be clean. [Section 9 of the patterns](references/patterns.md#9-slop-to-leave) covers each kind. If you cannot tell, leave the passage and ask.
@@ -81,7 +81,7 @@ Points 1 to 4 apply at light, within the sentences you are already changing. Poi
 2. Put the point first. State it directly, without setting up a wrong idea to knock down.
 3. Replace a general claim or a catchy line with the specific fact under it, where the text has one. A plainer paraphrase gains nothing. Keep a line that is itself the explanation.
 4. Say it directly: "serves as" is usually "is". A heading says what the reader does or gets.
-5. Turn lists and headings back into sentences where the bullets are fragments of one thought.
+5. Turn lists and headings back into sentences where the bullets are fragments of one thought. Keep lists that the reader will scan or follow in order.
 6. If a cut breaks the thread, carry the reader across with a plain sentence or clause, using only what the passage said.
 7. Let sentence length follow the content, and keep verbs and small words.
 
@@ -115,11 +115,11 @@ Read the text you will give back, or the draft itself for a report, and look for
 - **Why:** the text says that one thing caused another and gives no support for it.
 - **How sure:** the text's own detail goes against a claim. It says "every" and the text shows an exception, it promises what can only be likely, or two figures for one thing disagree. Read [section 8 of the patterns](references/patterns.md#8-claims-to-question) before you flag one. "All" and "always" are not signs by themselves.
 
-Put these in the note as questions, and leave the sentences as they are at every strength.
+Put these in the note as questions, and leave the sentences as they are at every strength. Never settle a disagreement by cutting one of the figures.
 
 Flag only what the author would want to fix, the worst first. Most texts need none, and a short one rarely needs more than two. Do not flag what you already list as slop. Leave a passive whose doer does not matter, a term that this reader knows, and anything that the text answers nearby.
 
-**Cold read.** Read a long document that has to stand alone, such as a README, guide, report or article, as someone who has nothing else. For each term, name and reference that the argument or the steps depend on, find the words or the link in the document that explain it. If there are none, flag it, along with any conclusion or step that relies on something missing from the document.
+**Cold read.** For a long document that has to stand alone, such as a README, guide, report or article, also read as someone who has nothing else, even if you know more. For each term, name and reference that the argument or the steps depend on, find the words or the link in the document that explain it. If there are none, flag it, along with any conclusion or step that relies on something missing from the document.
 
 ## Report back
 
@@ -130,7 +130,7 @@ Flag only what the author would want to fix, the worst first. Most texts need no
 - the questions from step 5, each with the words quoted
 - what you left under rule 8, in one line, and anything else that the author has to decide, such as a placeholder
 
-Leave out parts that would be empty. If you changed nothing and have no question, one line is enough. If the text is cut off, say so.
+Leave out empty parts without saying so. If you changed nothing and have no question, one line is enough. If the text is cut off, say so.
 
 **After editing a file**, give the note only.
 
