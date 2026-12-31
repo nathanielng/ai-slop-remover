@@ -60,6 +60,11 @@ Look for these first, because they waste the most of the reader's time.
 **Sales praise.** Praise that any product or place could claim.
 - "Nestled in the vibrant heart of the old town, the hotel boasts breathtaking views." → "The hotel is in the old town and has views." Tell the author that naming the view would help.
 
+**Vouching for the work.** The text praises the care or originality that went into it: "written from scratch", "carefully crafted", "we did all the research ourselves".
+- "This guide was lovingly put together by our team. It follows the 2023 fire code." → "This guide follows the 2023 fire code."
+- Delete it. If the text says what the work is based on, keep that part.
+- Leave facts that help the reader judge the work: who wrote it, how it was tested ("tested on 40 devices"), a disclosure that AI or a sponsor was involved, a declaration that an exam or a journal asks for, or a method that sets a product apart, such as "baked from scratch every morning".
+
 **Hollow superlative.** The subject is called the worst, the biggest or the most dangerous of its kind, and nothing ranks it.
 - "The most dangerous failure of all is the silent one: the job exits with 0 and writes no file." → "The job can fail silently: it exits with 0 and writes no file."
 - Leave it when the text or a named source does the ranking, when the order tells the reader what to do first ("Check the fuse first, the most common cause"), and when it is plainly the author's opinion.
