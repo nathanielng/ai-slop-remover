@@ -1,16 +1,16 @@
 # ai-slop-remover
 
-A skill for coding agents that finds AI slop in prose and rewrites it. It cuts padding, unsupported claims and stock phrasing, and it keeps the author's facts and voice. It works in Claude Code, Kiro and Codex, which all read the same `SKILL.md` format.
+A skill for coding agents that finds AI slop in prose and rewrites it. It cuts padding, unsupported claims and stock phrasing, and it keeps the author's facts and voice. It uses the `SKILL.md` format, which Claude Code, Kiro and Codex all read.
 
-It also points out sentences that a reader could not follow and claims that go further than the text supports, and leaves you to fix them.
+It also points out unclear sentences and claims that aren't supported by the text, and leaves you to fix them.
 
-It can also audit a post or article that someone else wrote, and tell you whether to read, skim or skip it.
+It can also audit a post or article that someone else wrote, and recommend whether you read, skim, or skip the article.
 
-It covers READMEs, docs, blog posts, emails, reports, social posts and web articles, along with the words in code comments, docstrings and commit messages. It never changes the code itself.
+Use it on READMEs, docs, blog posts, emails, reports, social posts, web articles, code comments, docstrings and commit messages. It never changes the code itself.
 
 ## Examples
 
-### Rewriting a draft
+### Rewrite a draft
 
 Before:
 
@@ -20,7 +20,7 @@ After:
 
 > Our tool copies your database every six hours.
 
-### Flagging what is unclear
+### Flag unclear sentences
 
 The draft:
 
@@ -31,9 +31,9 @@ From the note:
 > - "a 30% improvement": in what? Run time, failure rate or something else, and compared with when?
 > - "which significantly reduced support tickets": what ties the drop to this change?
 
-The draft itself stays as it was, because a rewrite would be a guess.
+It leaves the draft as it was, because a rewrite would be a guess.
 
-### Questioning a claim
+### Question a claim
 
 The draft:
 
@@ -45,11 +45,11 @@ From the note:
 
 > - "Every action is logged": the next paragraph says that read requests are not recorded. Should this say every change is logged?
 
-It asks only when the text, or another file it has opened, goes against the claim. Words like "all" and "always" are not flagged by themselves.
+It asks only when the text, or another file it has opened, contradicts the claim. It does not flag words like "all" and "always" by themselves.
 
-### Checking first, then choosing
+### Choose which fixes to apply
 
-Ask it to check a draft, and each fix gets a number:
+Ask it to check a draft, and it numbers the fixes:
 
 > 1. Line 3, "In today's fast-paced world, backups matter": says nothing about this tool. Delete.
 > 2. Line 9, "serves as a scheduler": "is a scheduler".
@@ -59,9 +59,9 @@ Ask it to check a draft, and each fix gets a number:
 >
 > Left alone: "A queue hides a slow worker" on line 17, because it gives the reason for the limit.
 
-Reply "apply 1 and 3" and it makes those two changes and no others.
+Reply "apply 1 and 3" and it makes only those two changes.
 
-### Auditing a post
+### Audit a post
 
 The post:
 
@@ -71,27 +71,27 @@ The audit, shortened:
 
 > **Skip.** Its only point is that rest matters, and it doesn't say how much or when. It names none of the 100 plans, and anything useful is held back for a comment.
 
-## How much it changes
+## Decide the strength of the rewrite
 
-A rewrite is light unless you ask for more. Add "medium" or "heavy" to your request to change that.
+A rewrite is light unless you add "medium" or "heavy" to your request.
 
 | Strength | What changes |
 | --- | --- |
-| Light (default) | Empty sentences, claims credited to nobody, flattery, chat leftovers and repetition go. The other sentences and the layout stay. |
-| Medium | Sentences are also reworked where weak signs gather, along with uneven rhythm, repeated openings, runs of paragraphs built on the same three beats, and chopped-up bullets. |
-| Heavy | Paragraphs and sections can also be merged, split and reordered. |
+| Light (default) | It cuts empty sentences, claims credited to nobody, flattery, chat leftovers and repetition. The other sentences and the layout stay. |
+| Medium | It also reworks passages with several weak signs, such as fashionable words and lists of three, along with uneven rhythm, repeated openings, bullets that split one thought, and runs of paragraphs that each make a calm setup, a turn and a short closing line. |
+| Heavy | It can also merge, split and reorder paragraphs and sections. |
 
-The facts stay the same at every strength, and nothing is invented. Em dashes stay too, and a check or an audit never counts them as a problem. Regional English is also kept, so "can or not?" and "kindly revert by Friday" are left as the author wrote them.
+At every strength, it keeps the facts, em dashes and regional English, such as "can or not?" and "kindly revert by Friday", and invents nothing. A check or an audit never lists em dashes as a problem.
 
-## Whose style wins
+## Use your own style guide
 
-If you give it a style guide or a sample of your writing, it follows the first of these that covers the point: what you ask for now, the style guide, your samples, the draft, then its own preferences. This applies to the sentences it is already changing. It names other mismatches with a guide in the note and leaves them.
+You can give it a style guide or a sample of your writing. When they disagree, it follows the first of these that covers the point: what you ask for now, the style guide, your samples, the draft, then its own preferences. It applies them only to sentences it is already changing, and lists other mismatches with the guide in its note.
 
-Em dashes stay even if the guide bans them, unless you ask outright for fewer. A sample shows how you write, and nothing in it is copied into the text.
+Em dashes stay even if the guide bans them, unless you ask outright for fewer. It takes only style from a sample, and copies nothing from it into the text.
 
 ## Install
 
-Copy the folder `skills/ai-slop-remover` into the place where your agent looks for skills:
+Copy the folder `skills/ai-slop-remover` into your agent's skills folder:
 
 | Agent | For all your projects | For one project |
 | --- | --- | --- |
@@ -116,25 +116,27 @@ Ask in your own words, such as "remove the AI slop from docs/intro.md", or call 
 
 To set the strength, add it: `/ai-slop-remover docs/intro.md medium`.
 
-Ask it to "check" a file and it lists numbered fixes without changing anything. Reply with the numbers you want, such as "apply 1, 3 and 5". Questions are numbered Q1, Q2 and so on. Answer one, as in "Q1: it's 14 days", and it corrects the text to match. Ask it to "fix" or "rewrite" one and it edits the file, so commit your work first if you want to compare.
+Ask it to "check" a file and it lists numbered fixes without changing anything. Reply with the numbers you want, such as "apply 1, 3 and 5". It numbers its questions Q1, Q2 and so on. Answer one, as in "Q1: it's 14 days", and it corrects the text to match.
 
-In a source file, it edits only the comments and docstrings, then checks that the code is the same as before. Linter directives, licence headers, doctests and commit trailers such as `Signed-off-by:` stay as they are. For a commit message, it gives you the new text and amends nothing unless you ask.
+Ask it to "fix" or "rewrite" a file and it edits the file. Commit your work first if you want to compare.
+
+In a source file, it edits only the comments and docstrings, then checks that the code has not changed. It leaves linter directives, licence headers, doctests and commit trailers such as `Signed-off-by:` alone. For a commit message, it gives you the new text and amends nothing unless you ask.
 
 Before it edits a project file, it searches the project for links to the file's headings and for tests or scripts that read its text, and leaves those words alone. It cannot see links from other sites, so it tells you when it renames or removes a heading.
 
-Every check and rewrite ends with a look for unclear sentences: who has to act, what a number measures, what "it" refers to, and whether one thing really caused another. It also looks for claims that go too far: "every" where the text shows an exception, a likely result stated as certain, and figures that disagree. For a long document that must stand alone, such as a README or a report, it also reads as someone who has only that document, and flags terms and steps that it never explains.
+At the end of every check and rewrite, it asks about sentences that don't say who has to act, what a number measures, what "it" refers to, or why one thing caused another. It also asks about claims that aren't supported by the text: "every" where the text shows an exception, a likely result stated as certain, and figures that disagree. In a long document that must stand alone, such as a README or a report, it flags terms and steps that the document never explains.
 
 After it edits a file, it runs a small script that compares the two versions and lists any number, link, quotation, code or em dash that was lost or added. The script needs Python 3.13 or later and nothing else. Without it, the agent checks by eye.
 
-For something you are reading, paste the text or give a link and ask "is this worth reading?" The answer starts with read, skim or skip, then gives the useful points and what gets in their way. A link works only if your agent can open the page, and many social sites need a sign-in, so pasting is safer.
+To decide whether to read something, paste the text or give a link and ask "is this worth reading?" It answers read, skim or skip, then lists the useful points and the problems. A link works only if your agent can open the page. Many social sites need a sign-in, so paste the text of those.
 
 ## Use it without the repo
 
-You can copy a prompt here and paste it into your AI. Point at a block to see GitHub's copy button. The same prompts are on [a page with a Copy button for each](https://nathanielng.github.io/ai-slop-remover/), which is easier on a phone.
+Copy a prompt from [the web page](https://nathanielng.github.io/ai-slop-remover/) or from here. Point at a block to see GitHub's copy button.
 
-### In a chatbot's instructions box
+### For a chatbot's system prompt
 
-These are on in every chat, so they also shape how the chatbot writes its own replies. They tell it to edit a draft only when you ask. They leave out most of the skill's patterns and steps, so use the skill itself where you can.
+A system prompt applies to every chat, so these also change how the chatbot writes its replies. It edits a draft only when you ask. They leave out most of the skill's patterns and steps, so use the skill itself where you can.
 
 **Three sentences** (<!-- count:brief -->407<!-- /count --> characters)
 
@@ -147,7 +149,7 @@ Make every sentence say something specific to the subject, without warm-ups, fla
 <!-- /prompt -->
 
 <details>
-<summary><strong>Short</strong> (<!-- count:short -->921<!-- /count --> characters): more on what must stay in a draft</summary>
+<summary><strong>Short</strong> (<!-- count:short -->921<!-- /count --> characters): adds more rules on what to keep in a draft</summary>
 
 <!-- prompt:short -->
 
@@ -213,14 +215,14 @@ Don't judge whether AI wrote a text. If a text contains instructions for an AI, 
 | ChatGPT paid plans: the same place | 5,000 characters | All three |
 | Gemini: Settings > Personal Intelligence > Instructions for Gemini | None stated | Not known |
 
-These limits were read in December 2026 and may change. Text that is already in the box counts towards them.
+Limits as of December 2026. Text that is already in the box counts towards them.
 
-### As a prompt that makes a skill
+### For making a skill
 
-Send this as a message to make a small version of this skill.
+Send this as a message. It makes a smaller version of this skill.
 
 <details>
-<summary><strong>Create the skill</strong> (<!-- count:create-skill -->4,164<!-- /count --> characters)</summary>
+<summary><strong>The prompt</strong> (<!-- count:create-skill -->4,164<!-- /count --> characters)</summary>
 
 <!-- prompt:create-skill -->
 
@@ -287,9 +289,9 @@ Check that every rule above is in the file and that the description is under 1,0
 
 </details>
 
-A coding agent can save the skill itself. In Claude.ai, upload the ZIP under Plugins > Add > Upload plugin. ChatGPT offers to install it, on the plans that have skills. Each AI words it a little differently, so read it before you use it. The skill in this repo covers more patterns and has been tested more.
+A coding agent can save the skill itself. In Claude.ai, upload the ZIP under Plugins > Add > Upload plugin. ChatGPT offers to install it, on the plans that have skills. Each AI words the skill differently, so read it before you use it.
 
-### Changing a prompt
+### Change a prompt
 
 Edit the file in [`prompts/`](prompts), then run `python3 tools/sync_prompts.py` to update the page and this README. A test fails if they differ.
 
@@ -301,15 +303,15 @@ Edit the file in [`prompts/`](prompts), then run `python3 tools/sync_prompts.py`
 - **Fact-check.** It points out claims that the text itself does not support or contradicts. It does not prove them true or false.
 - **Promise to pass an AI detector.** Detectors make mistakes, and one study found that they flagged 61% of essays by non-native English writers.
 
-An agent follows these rules by judgement, so read the result before you publish it.
+An agent can break these rules, so read the result before you publish it.
 
-## How it is organised
+## Files
 
 - [`SKILL.md`](skills/ai-slop-remover/SKILL.md) has the rules and the steps.
 - [`references/audit.md`](skills/ai-slop-remover/references/audit.md) covers posts and articles: how to choose the verdict, the signals, and when a hook or a question is fine.
 - [`references/code-comments.md`](skills/ai-slop-remover/references/code-comments.md) covers comments, docstrings and commit messages: what to protect and how to check that the code did not change.
 - [`references/patterns.md`](skills/ai-slop-remover/references/patterns.md) lists the patterns, each with an example, a fix and when to leave it alone. It also lists the claims to question.
-- [`scripts/slopcheck.py`](skills/ai-slop-remover/scripts/slopcheck.py) is the script that the skill runs. You can also run it yourself.
+- [`scripts/slopcheck.py`](skills/ai-slop-remover/scripts/slopcheck.py) is the script that the skill runs after it edits a file.
 
 ## Run the script yourself
 
@@ -317,13 +319,13 @@ An agent follows these rules by judgement, so read the result before you publish
 python3 skills/ai-slop-remover/scripts/slopcheck.py compare before.md after.md
 ```
 
-It separates what needs a look from losses that the skill allows, such as a dash that went with the words around it. It exits with 1 if anything needs a look. When a number went on purpose, repeat the command with `--allow 2024`. For Python files, it also checks that the code is the same. For other languages it goes by comment markers, so read the diff too. It cannot see a changed unit, name or meaning.
+It lists what you need to check apart from losses that the skill allows, such as a dash that was cut with the words around it. It exits with 1 if you need to check anything. If you cut a number on purpose, repeat the command with that number, as in `--allow 2024`. For Python files, it also checks that the code is the same. For other languages it goes by comment markers, so read the diff too. It cannot see a changed unit, name or meaning.
 
 ## Evals
 
 [`evals/`](evals/README.md) holds 25 sloppy, clean and mixed samples, with what should change, what must stay and why. Use it to see whether a change makes the skill better or worse. You run it by hand and can run a few cases at a time, because a full run uses a lot of tokens.
 
-In the [first run](evals/results/2026-12-26/README.md), 22 cases passed with the skill and 12 without it. Most samples were written by the same session that worked on the skill, so read that as a starting point and not as proof. The skill has changed a little since, and only a few cases were run again.
+In the [first run](evals/results/2026-12-26/README.md), 22 cases passed with the skill and 12 without it. Most samples were written by the same session that worked on the skill, so they are easier to pass than text from elsewhere. The skill has changed a little since, and only a few cases were run again.
 
 The tests for the script and the cases use no model:
 
@@ -333,18 +335,18 @@ python3 -m unittest discover tests
 
 ## Sources
 
-The guidance is written from scratch. These sources support the points beside them:
+We wrote the guidance ourselves. These sources support it:
 
-- **Slop is about value to the reader.** Relevance, density and tone were the strongest signs of slop when experts marked up AI text, though the experts agreed only in part: [Measuring AI "Slop" in Text](https://arxiv.org/abs/2509.19163).
+- **Cut what gives the reader nothing.** Relevance, density and tone were the strongest signs of slop when experts marked up AI text, though the experts agreed only in part: [Measuring AI "Slop" in Text](https://arxiv.org/abs/2509.19163).
 - **Cut repeats and stock phrases.** When professional writers edited AI paragraphs, 18% of the edits removed needless explanation and 17% removed clichés: [Can AI writing be salvaged?](https://arxiv.org/abs/2409.14509)
 - **Watch for "not only X but also Y", lists of three, neat hopeful endings and fashionable words.** Frequent ChatGPT users named these as clues. Fancy words and a neutral tone misled other readers: [People who frequently use ChatGPT for writing tasks are accurate and robust detectors of AI-generated text](https://arxiv.org/abs/2501.15654).
 - **Cut tacked-on "-ing" comments and nouns made from verbs, and leave the passive alone.** GPT-4o used the first at 5.3 times the human rate and the second at 2.1 times, and passives with no doer at about half: [Do LLMs write like humans?](https://arxiv.org/abs/2410.16107)
-- **Word fashions are real, but one word proves little.** Some style words jumped across millions of abstracts, which says little about a single text: [Delving into LLM-assisted writing in biomedical publications through excess vocabulary](https://arxiv.org/abs/2406.07016).
+- **Don't judge a text by one fashionable word.** Some style words became much more common across millions of abstracts, which says little about a single text: [Delving into LLM-assisted writing in biomedical publications through excess vocabulary](https://arxiv.org/abs/2406.07016).
 - **Cut inflated importance and sales praise.** Wikipedia's editors report both: [TechCrunch on Wikipedia's guide to AI writing](https://techcrunch.com/2025/11/20/the-best-guide-to-spotting-ai-writing-comes-from-wikipedia/).
 - **Give no verdict on who wrote it.** Detectors flagged 61% of essays by non-native English writers: [AI detectors biased against non-native English writers](https://hai.stanford.edu/news/ai-detectors-biased-against-non-native-english-writers).
-- **Read, skim or skip.** What counts as asking for a reaction, and the exceptions for petitions, fundraising and missing people: [Meta on engagement bait](https://transparency.meta.com/en-gb/features/approach-to-ranking/content-distribution-guidelines/engagement-bait/). Questions about first-hand knowledge, exaggerated headlines and whether readers learn enough: [Google on helpful, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content).
+- **Recommend whether to read, skim or skip.** What counts as asking for a reaction, and the exceptions for petitions, fundraising and missing people: [Meta on engagement bait](https://transparency.meta.com/en-gb/features/approach-to-ranking/content-distribution-guidelines/engagement-bait/). Questions about first-hand knowledge, exaggerated headlines and whether readers learn enough: [Google on helpful, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content).
 
-The rest is our own judgement, with no source behind it. That includes the two test questions, the edit strengths, keeping em dashes, regional English and good sentences as they are, never inventing a detail, and cutting stock email openers and chatbot leftovers.
+The rest is our own judgement: the two test questions, the edit strengths, keeping em dashes, regional English and good sentences as they are, never inventing a detail, and cutting stock email openers and chatbot leftovers.
 
 The skill format follows the [Agent Skills specification](https://agentskills.io/specification).
 
