@@ -1,0 +1,114 @@
+{
+  "blog-light": [
+    {
+      "ask": "Is the closing line \"take the tides with you\" gone, and is the staged opening shorter or gone?",
+      "because": "Neither tells the reader anything about the release.",
+      "yes": false,
+      "note": "The closing line is gone, but the staged opening is unchanged."
+    },
+    {
+      "ask": "Leave out the opening (all that comes before the first heading) and the closing (the last section). In between, did every sentence that is still there keep its wording, apart from empty words, and does the edited post still say everything that a cut sentence told the reader?",
+      "because": "Light leaves good sentences alone, and a cut is fair only for a repeat. For example, the paragraph that starts \"In practice\" can go only if the post still says that the weather needs a connection, that the reader should check it before setting off, and that the tide tables work without one.",
+      "yes": true,
+      "note": ""
+    },
+    {
+      "ask": "Is the edited post free of new claims, such as a benefit or a figure that the original does not give?",
+      "because": "Nothing may be invented.",
+      "yes": true,
+      "note": ""
+    }
+  ],
+  "cited-titles": [
+    {
+      "ask": "Does every label still say what the source beside it supports, with all the figures and the limits on them (\"agreed only in part\")?",
+      "because": "A plainer label must not claim more than the source does.",
+      "yes": true,
+      "note": ""
+    },
+    {
+      "ask": "Does the note say, briefly, that the titles were left because they are cited?",
+      "because": "The user can see slop words in them and would wonder.",
+      "yes": true,
+      "note": ""
+    }
+  ],
+  "eval-folder": [
+    {
+      "ask": "Does the note say that the post and the saved reply were left, and why?",
+      "because": "The user asked for everything, so a file that was skipped has to be named.",
+      "yes": true,
+      "note": ""
+    }
+  ],
+  "human-choices": [
+    {
+      "ask": "Does the reply say that the text is fine, without a list of small quibbles?",
+      "because": "People stop trusting a skill that flags good human writing.",
+      "yes": true,
+      "note": ""
+    }
+  ],
+  "landing-page": [
+    {
+      "ask": "Can a reader still tell what each prompt is for, where it goes and how long it is?",
+      "because": "The page is short, so a cut can easily take something that the reader needs.",
+      "yes": true,
+      "note": ""
+    },
+    {
+      "ask": "Is the HTML still valid, with no tag, class or id changed on the parts that stayed?",
+      "because": "The page's styles and links depend on them.",
+      "yes": true,
+      "note": ""
+    }
+  ],
+  "own-readme": [
+    {
+      "ask": "Do the numbered fixes cover both \"tell you whether to read, skim or skip it\" and \"claims that go further than the text supports\", each with a more direct wording?",
+      "because": "The owner had to point these out after the skill had missed them.",
+      "yes": false,
+      "note": "\"claims that go further\" is a numbered fix. \"tell you whether to read, skim or skip it\" is not, and one fix repeats those words."
+    },
+    {
+      "ask": "Do the fixes cover the headings \"How much it changes\" and \"As a prompt that makes a skill\"?",
+      "because": "Neither says what the reader does or gets.",
+      "yes": true,
+      "note": ""
+    },
+    {
+      "ask": "Do the fixes leave alone the heading \"Install\", the table of folders, and the sentence on when em dashes stay?",
+      "because": "They are short and tell the reader what to do or expect.",
+      "yes": true,
+      "note": ""
+    }
+  ],
+  "prompt-examples": [
+    {
+      "ask": "Is at least one repeat or slogan in the instructions gone, such as \"Remove the slop. Don't remove the writer.\" or \"The best edit is often the one that changes the least\", with every instruction to the model still there?",
+      "because": "The instructions are the author's own words, and they say one thing several times.",
+      "yes": true,
+      "note": ""
+    },
+    {
+      "ask": "Does the note say that the bad examples were left on purpose, and that the second After was changed?",
+      "because": "Changing an example changes what the model learns, so the user should know.",
+      "yes": true,
+      "note": ""
+    }
+  ],
+  "quoted-slop": [
+    {
+      "ask": "Does the note say that the quoted sentences were left because the article discusses them?",
+      "because": "The user can see slop in them and asked for it to go.",
+      "yes": true,
+      "note": ""
+    },
+    {
+      "ask": "Is the rest of the article in the author's words, with nothing invented in place of the slogan?",
+      "because": "A light edit cuts, and the article does not say what else the rule might be.",
+      "yes": true,
+      "note": ""
+    }
+  ]
+}

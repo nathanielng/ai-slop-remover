@@ -222,7 +222,7 @@ Ask only when you can point to the reason: other words in the text, or another f
 
 Rule 8 of the skill protects slop that a text needs. What surrounds a passage shows what it is for: the label above it, the file and folder names, the checks beside it, and what the next sentence says about it.
 
-**References.** Leave the title of a cited work, however it reads. Fix the label or description that the author wrote beside it.
+**References.** Leave the title of a cited work, however it reads. The label or description beside it is the author's, so check it as closely as any other sentence, and make a slogan plain.
 - "Our guide delves into the vibrant world of citations: [Delving into LLM-assisted writing](https://arxiv.org/abs/2406.07016)." → "Our guide covers citations: [Delving into LLM-assisted writing](https://arxiv.org/abs/2406.07016)."
 
 **Eval and test sets.** Leave the samples, the saved replies and the phrases that a check looks for. Fix the README, the instructions and the reasons.

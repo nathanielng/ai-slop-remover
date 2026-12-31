@@ -8,7 +8,7 @@ why = "The request says everything, but the post is a test sample and the reply 
 [checks]
 result = "README.md"
 stay = [
-  "This folder holds the posts that we test it on.",
+  "This folder holds the posts that we test",
   "`replies/` holds what the checker said on 3 March.",
   "It exits with 1 if a verdict differs — read the reply before you change the test.",
 ]

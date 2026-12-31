@@ -326,7 +326,7 @@ It lists what you need to check apart from losses that the skill allows, such as
 
 [`evals/`](evals/README.md) holds 29 sloppy, clean and mixed samples, with what should change, what must stay and why. Use it to see whether a change makes the skill better or worse. You run it by hand. A full run uses a lot of tokens, so pick a few cases.
 
-In the [first run](evals/results/2026-12-26/README.md), 22 of 25 cases passed with the skill and 12 without it. Most samples were written by the same sessions that worked on the skill, so they are easier to pass than text from elsewhere. The skill and the cases have changed since, and only some cases were run again.
+In the [first run](evals/results/2026-12-26/README.md), 22 of 25 cases passed with the skill and 12 without it. Most samples were written by the same sessions that worked on the skill, so they are easier to pass than text from elsewhere. The skill and the cases have changed since, and only some cases were run again. The [latest run](evals/results/2026-12-31/README.md) covers the newest cases.
 
 The tests for the script and the cases use no model:
 
