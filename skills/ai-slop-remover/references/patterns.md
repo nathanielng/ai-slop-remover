@@ -114,6 +114,12 @@ These do the most harm to the reader, so look for them first.
 
 **Verbs buried in nouns.** "Conduct an analysis of" → "analyse". "Provides support for" → "supports".
 
+**Roundabout phrase.** Several words, or an abstract image, stand in for a direct phrase that means the same.
+- "claims that go further than the text supports" → "claims that the text doesn't support"
+- "It tells you whether or not it is the case that a file changed." → "It tells you whether a file changed."
+- Act when the direct phrase keeps the whole meaning. At light, suggest it in the note and leave the text. In a check, list it as a numbered fix. At medium and heavy, change it.
+- Leave wording that is only simple or formal, a set phrase in the author's English, a phrase that carries a condition or a doubt, and the way the author talks.
+
 **Fashionable filler.** Words such as "delve", "robust", "seamless", "leverage", "crucial", "intricate", "testament", "underscore", "foster".
 - One is weak evidence. A cluster usually means that the sentence says little, so ask what it says and write that.
 - Keep words with a technical meaning: a "robust estimator", financial "leverage".
@@ -159,6 +165,11 @@ These do the most harm to the reader, so look for them first.
 - → "Caching makes it faster." In a list that people scan, keep the label and make the rest say something new: "**Speed:** Results are cached."
 
 **Heading for every paragraph.** Keep the headings that a reader would search for.
+
+**Vague heading.** The heading does not say what the reader does or gets in the section, or leans on a word like "it" that it never explains.
+- "How much it changes", above a choice of three strengths → "Choose the strength of the rewrite"
+- At light, suggest a better one in the note. In a check, list it as a numbered fix. At medium and heavy, change it, unless something links to it.
+- Leave short headings that readers look for, such as "Install", "Usage" and "Sources", and headings in essays, stories and articles, where the author may want to intrigue.
 
 **Decoration.** Bold on scattered phrases, emoji on headings, Title Case where the rest of the document uses sentence case, arrows in place of words.
 - Match the conventions of the document around it.
