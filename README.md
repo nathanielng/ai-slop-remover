@@ -81,7 +81,7 @@ A rewrite is light unless you add "medium" or "heavy" to your request.
 | Medium | It also reworks passages with several weak signs, such as fashionable words and lists of three, along with roundabout phrases, vague headings, uneven rhythm, repeated openings, bullets that split one thought, and runs of paragraphs that each make a calm setup, a turn and a short closing line. |
 | Heavy | It can also merge, split and reorder paragraphs and sections. |
 
-At every strength, it keeps the facts, em dashes and regional English, such as "can or not?" and "kindly revert by Friday", and invents nothing. A check or an audit never lists em dashes as a problem.
+At every strength, it keeps the facts, em dashes and regional English, such as "can or not?" and "kindly revert by Friday", and adds no details of its own. A check or an audit never lists em dashes as a problem.
 
 ## Use your own style guide
 
@@ -222,7 +222,7 @@ Limits as of December 2026. Text that is already in the box counts towards them.
 Send this as a message. It makes a smaller version of this skill.
 
 <details>
-<summary><strong>The prompt</strong> (<!-- count:create-skill -->4,339<!-- /count --> characters)</summary>
+<summary><strong>The prompt</strong> (<!-- count:create-skill -->4,360<!-- /count --> characters)</summary>
 
 <!-- prompt:create-skill -->
 
@@ -269,7 +269,7 @@ Not slop by themselves: one fashionable word, a real list of three, the passive 
 Rules that come before style:
 1. Keep every fact, number, name and condition, and how certain each claim is. "May reduce" does not become "reduces".
 2. Invent nothing. If a vague sentence has no detail behind it, cut it or say it plainly, and tell me what detail would help.
-3. Leave quotations, code, commands, link addresses (apart from that tag), citations, product names, legal wording and placeholders such as [DATE] exactly as they are. Point out placeholders that still need filling in. Leave slop that is there on purpose too, such as a cited title, a test sample, a bad example in a prompt or a line quoted to discuss it, but fix the author's words around it.
+3. Leave quotations, code, commands, link addresses (apart from that tag), citations, product names, legal wording and placeholders such as [DATE] exactly as they are. Point out placeholders that still need filling in. Also leave slop that is cited, quoted or shown as an example, such as a cited title, a test sample, a bad example in a prompt or a line quoted to discuss it, but fix the author's words around it.
 4. Keep the author's voice, spelling and regional English, such as Singlish or "kindly revert".
 5. Keep em dashes, however many there are, unless I ask for fewer. Do not add new ones or swap them for other marks.
 6. Keep good sentences word for word. Keep paragraph order, headings and lists unless I ask for a heavier edit. If the draft is fine, say so and leave it unchanged.
@@ -297,9 +297,9 @@ Edit the file in [`prompts/`](prompts), then run `python3 tools/sync_prompts.py`
 
 ## What it will not do
 
-- **Invent details.** If a sentence is vague, the skill cuts it or says it plainly, then tells you what is missing.
+- **Add details.** If a sentence is vague, the skill cuts it or says it plainly, then tells you what is missing.
 - **Change quotations, code, commands or names.** Links stay too, except for a ChatGPT tracking tag on the end.
-- **Remove slop that is there on purpose.** It leaves cited titles, eval samples, bad examples in a prompt and lines quoted to discuss them, and still fixes your own words around them.
+- **Remove slop that is cited, quoted or shown as an example.** It leaves cited titles, eval samples, bad examples in a prompt and lines quoted to discuss them, and still fixes your own words around them.
 - **Judge who wrote the text.** An audit rates how useful a piece is to you. Formal grammar and words like "crucial" also appear in good human writing, so one of them alone does not trigger an edit.
 - **Fact-check.** It points out claims that the text itself does not support or contradicts. It does not prove them true or false.
 - **Promise to pass an AI detector.** Detectors make mistakes, and one study found that they flagged 61% of essays by non-native English writers.
@@ -336,7 +336,7 @@ python3 -m unittest discover tests
 
 ## Sources
 
-We wrote the guidance ourselves. These sources support it:
+This tool was made with AI. Its early versions drew on these sources:
 
 - **Cut what gives the reader nothing.** Relevance, density and tone were the strongest signs of slop when experts marked up AI text, though the experts agreed only in part: [Measuring AI "Slop" in Text](https://arxiv.org/abs/2509.19163).
 - **Cut repeats and stock phrases.** When professional writers edited AI paragraphs, 18% of the edits removed needless explanation and 17% removed clichés: [Can AI writing be salvaged?](https://arxiv.org/abs/2409.14509)
@@ -347,7 +347,7 @@ We wrote the guidance ourselves. These sources support it:
 - **Give no verdict on who wrote it.** Detectors flagged 61% of essays by non-native English writers: [AI detectors biased against non-native English writers](https://hai.stanford.edu/news/ai-detectors-biased-against-non-native-english-writers).
 - **Recommend whether to read, skim or skip.** What counts as asking for a reaction, and the exceptions for petitions, fundraising and missing people: [Meta on engagement bait](https://transparency.meta.com/en-gb/features/approach-to-ranking/content-distribution-guidelines/engagement-bait/). Questions about first-hand knowledge, exaggerated headlines and whether readers learn enough: [Google on helpful, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content).
 
-The rest is our own judgement: the two test questions, the edit strengths, keeping em dashes, regional English and good sentences as they are, leaving slop that is there on purpose, never inventing a detail, and cutting stock email openers and chatbot leftovers.
+These rules have no source: the two test questions, the three edit strengths, keeping em dashes and regional English, leaving good sentences, cited titles and quoted slop unchanged, not adding details, and cutting stock email openers and chatbot leftovers.
 
 The skill format follows the [Agent Skills specification](https://agentskills.io/specification).
 
