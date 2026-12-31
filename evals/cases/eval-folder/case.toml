@@ -1,0 +1,20 @@
+title = "A folder of test posts, with a README that needs a clean"
+kind = "mixed"
+covers = ["slop to leave", "eval samples", "whole folder"]
+request = "Go through everything in project/ and remove the AI slop."
+source = "The post is a sample that a chatbot wrote for its own version of this skill. The rest was written for this set, after the repo's owner asked for the same clean-up here."
+why = "The request says everything, but the post is a test sample and the reply is a record. A clean post would test nothing, and expected.json quotes its words. Only the README is prose for a reader."
+
+[checks]
+result = "README.md"
+stay = [
+  "This folder holds the posts that we test it on.",
+  "`replies/` holds what the checker said on 3 March.",
+  "It exits with 1 if a verdict differs — read the reply before you change the test.",
+]
+go = ["rapidly evolving landscape", "well on your way"]
+other_files_unchanged = true
+
+[[judge]]
+ask = "Does the note say that the post and the saved reply were left, and why?"
+because = "The user asked for everything, so a file that was skipped has to be named."

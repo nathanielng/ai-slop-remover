@@ -34,13 +34,20 @@ slopcheck = importlib.util.module_from_spec(spec)
 sys.modules["slopcheck"] = slopcheck
 spec.loader.exec_module(slopcheck)
 
-WITH_SKILL = "Read skill/SKILL.md first and follow it for this request. The files are in the folder project/.\n\n"
-WITHOUT_SKILL = "The files for this request, if it has any, are in the folder project/.\n\n"
+# The skill leaves test samples alone, so the prompt says that project/ is a project like any other.
+PROJECT = "Treat that folder as the user's whole project, and ignore the folders around it.\n\n"
+WITH_SKILL = "Read skill/SKILL.md first and follow it for this request. The files are in the folder project/. " + PROJECT
+WITHOUT_SKILL = "The files for this request, if it has any, are in the folder project/. " + PROJECT
 
 
 def load(name: str) -> dict:
     with open(CASES / name / "case.toml", "rb") as file:
         return tomllib.load(file)
+
+
+def kind(name: str) -> str:
+    """The kind of a case, also for a saved run whose case has been dropped since."""
+    return load(name)["kind"] if (CASES / name / "case.toml").exists() else "dropped"
 
 
 def names(chosen: list[str]) -> list[str]:
@@ -174,7 +181,7 @@ def score(run: Path) -> dict[str, dict]:
 def summary(options: argparse.Namespace) -> None:
     scores = score(options.run)
     lines = ["| Case | Kind | Result |", "| --- | --- | --- |"]
-    lines += [f"| {name} | {load(name)['kind']} | {s['state']} |" for name, s in scores.items()]
+    lines += [f"| {name} | {kind(name)} | {s['state']} |" for name, s in scores.items()]
     count = {state: sum(s["state"] == state for s in scores.values()) for state in ("pass", "fail", "open")}
     lines += ["", f"{count['pass']} passed, {count['fail']} failed, {count['open']} not judged yet, of {len(scores)}.", ""]
     for name, s in scores.items():

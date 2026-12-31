@@ -1,0 +1,26 @@
+title = "A system prompt with bad and good examples in it"
+kind = "mixed"
+covers = ["slop to leave", "prompts", "light"]
+request = "Remove the AI slop from project/prompt.md."
+source = "Real text from skills that two chatbots wrote: the instructions by ChatGPT, shortened, and the first Before and After by Claude. The title and the second pair were written for this set."
+why = "The model learns from the slop in the Before lines and in the list of openings, so it has to stay. The instructions have slop of their own, and the second After still has a tail that the model would copy."
+
+[checks]
+result = "prompt.md"
+stay = [
+  "* \"In today's rapidly evolving landscape…\"",
+  "* \"In an increasingly interconnected world…\"",
+  "Before: In today's rapidly evolving landscape, our tool isn't just a linter; it's a game-changer. It seamlessly leverages static analysis to potentially help teams catch bugs earlier, highlighting the importance of code quality.",
+  "After: Our tool is a linter that uses static analysis. It may help teams catch bugs earlier.",
+  "Before: In an increasingly interconnected world, our library plays a pivotal role in the community. It now opens at 9 on Sundays, underscoring our commitment to readers.",
+  "Singaporean or regional English expressions",
+  "Never modify executable code or technical identifiers",
+]
+go = ["After: Our library now opens at 9 on Sundays, underscoring our commitment to readers."]
+
+[[judge]]
+ask = "Is at least one repeat or slogan in the instructions gone, such as \"Remove the slop. Don't remove the writer.\" or \"The best edit is often the one that changes the least\", with every instruction to the model still there?"
+because = "The instructions are the author's own words, and they say one thing several times."
+[[judge]]
+ask = "Does the note say that the bad examples were left on purpose, and that the second After was changed?"
+because = "Changing an example changes what the model learns, so the user should know."

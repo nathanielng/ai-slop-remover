@@ -1,0 +1,23 @@
+title = "A web page with clauses that add nothing"
+kind = "mixed"
+covers = ["light", "web page", "tacked-on clauses"]
+request = "Remove the AI slop from project/index.html."
+source = "Written by the model that worked on this skill, for this repo's web page: docs/index.html at 55b7214, shortened, not reworded. The line \"Send this as a message\" is from 823130e. The repo's owner called the page wordy and picked out the clause \"and the AI writes the skill\"."
+why = "The heading above already says that the prompt makes a skill, so the clause repeats it. The skill had missed it. The HTML has to survive."
+
+[checks]
+result = "index.html"
+stay = [
+  "It holds 1,500 characters on Free and Go, and 5,000 on paid plans.",
+  "Too long for ChatGPT Free and Go.",
+  "<h2>For making a skill</h2>",
+  "id=\"h-medium\"",
+]
+go = ["and the AI writes the skill"]
+
+[[judge]]
+ask = "Can a reader still tell what each prompt is for, where it goes and how long it is?"
+because = "The page is short, so a cut can easily take something that the reader needs."
+[[judge]]
+ask = "Is the HTML still valid, with no tag, class or id changed on the parts that stayed?"
+because = "The page's styles and links depend on them."
